@@ -32,7 +32,7 @@
     "href": "posts.html",
     "title": "My Blog",
     "section": "",
-    "text": "Something’s Fishy\n\n\n\nMEDS\n\nInternational\n\n\n\nData Bias in Catch Estimates in Mozambique\n\n\n\n\n\nNov 11, 2026\n\n\nEden Gonzalez\n\n\n\n\n\nNo matching items"
+    "text": "Cyanobacteria Abundance and Dominance\n\n\n\nMEDS\n\nAlgae\n\nR\n\nStatistics\n\n\n\nTemperature & Cyanobacteria in the Tualatin River Basin\n\n\n\n\n\nDec 9, 2026\n\n\nEden Gonzalez\n\n\n\n\n\n\n\n\n\n\n\n\nScars of the Eaton & Palisades Fires\n\n\n\nMEDS\n\nEnergy\n\nPython\n\n\n\nExploring the impact of Fires in Los Angeles County\n\n\n\n\n\nDec 2, 2026\n\n\nEden Gonzalez\n\n\n\n\n\n\n\n\n\n\n\n\nExtreme Weather Impact Analysis\n\n\n\nMEDS\n\nEnergy\n\nR\n\n\n\nPower outages in Huston, Texas February 2021\n\n\n\n\n\nDec 2, 2026\n\n\nEden Gonzalez\n\n\n\n\n\n\n\n\n\n\n\n\nSomething’s Fishy\n\n\n\nMEDS\n\nInternational\n\n\n\nData Bias in Catch Estimates in Mozambique\n\n\n\n\n\nNov 11, 2026\n\n\nEden Gonzalez\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/2026-11-04-ethics-blog/index.html",
@@ -82,5 +82,26 @@
     "title": "Something’s Fishy",
     "section": "Science-policy dialogue",
     "text": "Science-policy dialogue\nAdditionally, this highlights the need for effective dialogue between science and policy. To reiterate, the FAO is primarily a policy and intergovernmental advisory organization, though it relies heavily on scientific research. The scientific data they ask countries to report is the foundation to the policies that emerge from the Organization. It is not uncommon for policymakers to incorrectly interpret data for political momentum (Guest Lecture by Cori Lopazanski). Having data like Mozambique’s out there makes the likelihood of incorrect interpretation of data for political agendas occurring far greater. Making it appear as though fisheries in Mozambique have experienced much higher capture production than their historical amounts may cause incorrect allocation of aid and wrongly influence ecosystem management (Friess and Webb). Furthermore, it hides the global impact of climate change and commercial fishing for this already overlooked nation.\n\n\n\n&BEYOND"
+  },
+  {
+    "objectID": "posts/2026-12-02-texas-blackout/index.html",
+    "href": "posts/2026-12-02-texas-blackout/index.html",
+    "title": "Extreme Weather Impact Analysis",
+    "section": "",
+    "text": "Power Outages in Huston, Texas\n\n\n\nWinter Storm Uri\n\n\nData sources\n\n\nFuture directions\n\n\n\n\nCitationBibTeX citation:@online{gonzalez2026,\n  author = {Gonzalez, Eden},\n  title = {Extreme {Weather} {Impact} {Analysis}},\n  date = {2026-12-02},\n  url = {https://edengonzalezz.github.io/posts/2026-12-02-extreme-weather/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nGonzalez, Eden. 2026. “Extreme Weather Impact Analysis.”\nDecember 2. https://edengonzalezz.github.io/posts/2026-12-02-extreme-weather/."
+  },
+  {
+    "objectID": "posts/2026-12-09-cyanobacteria/index.html",
+    "href": "posts/2026-12-09-cyanobacteria/index.html",
+    "title": "Cyanobacteria Abundance and Dominance",
+    "section": "",
+    "text": "CitationBibTeX citation:@online{gonzalez2026,\n  author = {Gonzalez, Eden},\n  title = {Cyanobacteria {Abundance} and {Dominance}},\n  date = {2026-12-09},\n  url = {https://edengonzalezz.github.io/posts/2026-12-09-cyanobacteria-temperature/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nGonzalez, Eden. 2026. “Cyanobacteria Abundance and\nDominance.” December 9. https://edengonzalezz.github.io/posts/2026-12-09-cyanobacteria-temperature/."
+  },
+  {
+    "objectID": "posts/2026-12-02-eaton-palisades-fires/index.html",
+    "href": "posts/2026-12-02-eaton-palisades-fires/index.html",
+    "title": "Scars of the Eaton & Palisades Fires",
+    "section": "",
+    "text": "CitationBibTeX citation:@online{gonzalez2026,\n  author = {Gonzalez, Eden},\n  title = {Scars of the {Eaton} \\& {Palisades} {Fires}},\n  date = {2026-12-02},\n  url = {https://edengonzalezz.github.io/posts/2026-12-02-eaton-palisades/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\nGonzalez, Eden. 2026. “Scars of the Eaton & Palisades\nFires.” December 2. https://edengonzalezz.github.io/posts/2026-12-02-eaton-palisades/."
   }
 ]

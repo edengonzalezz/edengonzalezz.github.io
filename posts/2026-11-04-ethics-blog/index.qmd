@@ -35,7 +35,7 @@ The World Bank ranks Mozambique as the second-poorest country in the globe (Manh
 
 ### Current data 
 
-Although Mozambique’s FOA country profile does note that the sudden increase in catch production after 2003 is due to data collection methods, this disclaimer sits outside of the dataset itself making it go unnoticed. Additionally, stock assessments, which are based on officially reported catch estimates, also tend to focus on commercially valuable species (Hillborn et al.) small-scale fisheries in data poor regions overlooked twice. 
+Although Mozambique’s FAO country profile does note that the sudden increase in catch production after 2003 is due to data collection methods, this disclaimer sits outside of the dataset itself making it go unnoticed. Additionally, stock assessments, which are based on officially reported catch estimates, also tend to focus on commercially valuable species (Hillborn et al.) small-scale fisheries in data poor regions overlooked twice. 
 
 
 

@@ -1,0 +1,32 @@
+---
+title: "Extreme Weather Impact Analysis"
+description:  Power outages in Huston, Texas February 2021
+date: 12-02-26
+categories: [MEDS, Energy, R]
+bibliography: references.bib
+citation:
+    url: https://edengonzalezz.github.io/posts/2026-12-02-extreme-weather/
+image: blackout-images/Houstonwithpower_7Feb2021_VIIRS.jpeg
+draft: false
+---
+
+![Power Outages in Huston, Texas](blackout-images/APTOPIX_Severe_Weather_Texas_54199.jpg)
+
+
+A problem statement or question that your analysis will address
+Background on why this issue is important (involving an additional reference)
+
+
+
+# Winter Storm Uri
+On February of 2021, Winter Storm Uri enveloped and froze the entire state of Texas. T
+
+
+# Data sources
+
+
+# Future directions
+
+
+
+
