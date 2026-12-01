@@ -1,16 +1,25 @@
 ---
 title: "Extreme Weather Impact Analysis"
-description:  Power outages in Huston, Texas February 2021
+description:  Power outages in Houston, Texas February 2021
 date: 12-02-26
 categories: [MEDS, Energy, R]
 bibliography: references.bib
 citation:
     url: https://edengonzalezz.github.io/posts/2026-12-02-extreme-weather/
 image: blackout-images/Houstonwithpower_7Feb2021_VIIRS.jpeg
+format: 
+  html:
+    code-fold: true
+    toc: true
 draft: false
 ---
 
-![Power Outages in Huston, Texas](blackout-images/APTOPIX_Severe_Weather_Texas_54199.jpg)
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(include = TRUE, echo = TRUE, warning = FALSE, message = FALSE)
+```
+
+
+![Power Outages in Houston, Texas](blackout-images/APTOPIX_Severe_Weather_Texas_54199.jpg)
 
 
 A problem statement or question that your analysis will address
@@ -19,13 +28,144 @@ Background on why this issue is important (involving an additional reference)
 
 
 # Winter Storm Uri
-On February of 2021, Winter Storm Uri enveloped and froze the entire state of Texas. T
+
+On February of 2021, Winter Storm Uri enveloped and froze the entire state of Texas. Winter Storm Uri, a consequence the adverse combinations of atmopsheric phenomena, was the coldest winter storm for Texas since December 1989[@noaa2023]. Although not Texas' most extreme freeze, this harrowing event left Texans in a state of terror and survival. The storm's freezing temperatures destroyed the powergrid, leaving millions of Texans without power, and leading to 246 hypothermia induced deaths[@hollis2026]. In the Houston area, residents dealt with frozen and bursted pipes due to sub-zero temperatures and sustained many days without electricity.
+
 
 
 # Data sources
+VIIRS data was provided through NASA's Level-1 and Atmospheric Archive & Distribution System Distributed Active Archive Center (LAADS DAAC). This satellite captures images of Earth day and night by using 22 different channels of light, of which are able to detect city lights.
 
+Road and building data come from OpenStreetMap and was retrieved using Geofrabrik's download sites.
+
+Road data is used to minimize falsely identifying areas with reduced traffic as areas without power. Building data is used to find homes that intersect with areas that are estimated to have experienced power outages greater than 200 nW cm-2 sr-1.
+
+
+```{r libraries, echo=FALSE}
+# Data wrangling
+library(tidyverse)
+
+# Handling geospatial data
+library(stars)
+library(sf)
+library(terra)
+library(tmap)
+
+# Plotting 
+library(patchwork) 
+```
+
+
+
+```{r lights-data, results='hide', echo=FALSE}
+# Data directory
+data_dir <- "~/Desktop/MEDS/git/eds223-assignments/extreme-weather-impact-analysis/data"
+
+# Load night light data 
+# VIIRS tiles
+houston_tifs <- list.files(path = file.path(data_dir, "VNP46A1"),
+                        pattern = "\\.tif$",
+                        full.names = TRUE)
+# Read tiles  
+#tile h08v05, collected on 2021-02-07
+feb7a <- read_stars(houston_tifs[1])
+# tile h08v06, collected on 2021-02-07
+feb7b <- read_stars(houston_tifs[2])
+# tile h08v05, collected on 2021-02-16
+feb16a <- read_stars(houston_tifs[3])
+# tile h08v06, collected on 2021-02-16
+feb16b <- read_stars(houston_tifs[4])
+```
+
+```{r roads-data, echo=FALSE}
+# Use SQL query to subset highways from road data
+# Define highways SQL query
+roads_query <- "SELECT * FROM gis_osm_roads_free_1 WHERE fclass='motorway'"
+# Read in highways data
+highways <- st_read(file.path(data_dir, "gis_osm_roads_free_1.gpkg"), query = roads_query) 
+```
+
+```{r buildings-data, echo=FALSE}
+# Use SQL query to subset homes from buildings data
+# Define homes SQL query
+buildings_query <- "SELECT * FROM gis_osm_buildings_a_free_1 WHERE (type IS NULL AND name IS NULL) OR type in ('residential', 'apartments', 'house', 'static_caravan', 'detached')"
+# Read in the homes
+homes <- st_read(file.path(data_dir, "gis_osm_buildings_a_free_1.gpkg"), query = buildings_query)
+```
+
+
+want to make the raw data, that is not cropped to houston visible but i want the output folded. i think it would be best to keep the visuals centered on the houston area. 
+```{r night-lights-combined, warning=FALSE, message=FALSE}
+# Merge rasters for both dates
+feb7 <- st_mosaic(feb7a, feb7b)
+feb16 <- st_mosaic(feb16a, feb16b)
+
+# Make the output for this code foldable
+pre_post <- c(feb7, feb16, along = "date")
+plot(pre_post, main = "VIIRIS Night Lights")
+```
+
+
+```{r crop-houston, warning=FALSE, message=FALSE}
+# Coordinates for houston area polygon
+# (-96.5, 29), (-96.5, 30.5), (-94.5, 30.5), (-94.5, 29) 
+
+# Create a bounding box from Hustoon area coordinates, make it match the CRS of the rasters
+bbox <- st_bbox(c(xmin = -96.5, xmax = -94.5, ymin = 29, ymax = 30.5), crs = st_crs(feb16))
+
+# Houston area polygon
+houston <- st_as_sf(st_as_sfc(bbox))
+
+# Crop rasters to houston area, for early visualizations 
+pre_storm <- st_crop(feb7, houston)
+post_storm <- st_crop(feb16, houston)
+
+# Combine for plotting
+pre_post_houston <- c(pre_storm, post_storm, along = "date")
+# Plot alongside 
+plot(pre_post_houston, main = "Houston Night Lights")
+```
+
+```{r blackout-mask, warning=FALSE, message=FALSE}
+# Find the change in night lights  
+# Using the entire raster just in case 
+difference <- feb16 - feb7
+
+# Classifying a difference greater than 200 nW cm-2sr-1 as a blackout (presumably) caused by the storm
+blackout_mask <- difference < -200
+
+# Assign NAs to places that experienced drops less than 200 nW cm-2sr-1
+blackout_mask[!blackout_mask] <- NA
+
+# Vectorize blackout mask
+vectorized_blackout <- st_as_sf(blackout_mask) |> st_make_valid()
+```
+
+
+```{r houston-blackout-mask, warning=FALSE, message=FALSE}
+# Crop the blackout dataset to the houston area
+houston_blackout <- st_crop(vectorized_blackout, houston)
+
+# Reproject to NAD83 / Texas Centric Albers Equal Area
+houston_blackout <- st_transform(houston_blackout, crs = st_crs(3083))
+```
+
+
+
+
+
+
+
+
+
+# Discussion 
+
+It appears that homes more to the east were impacted by power outages compared to the west. However, this may be an artifact of cloud cover. Satllite imagery is heavily impacted by atmospheric conditions. Storms are the product of atmospheric disturbances. Clouds in particular, even wind, can influence the quality of the satllite image. When looking at the light intensity on February 7, values do not exceed 9000 nW cm<sup>-2</sup> sr<sup>-1</sup>. However, the light intensity data for February 17 shows that values more tha 60000 nW cm<sup>-2</sup> sr<sup>-1</sup>. It is likely that the presence of cloud cover and strong winds impacted the values that the VIIRS data delivered. Further atmospheric corrections would ease their influence on the analysis, however that is beyond the course materials. 
 
 # Future directions
+
+
+
 
 
 
