@@ -22,24 +22,50 @@ knitr::opts_chunk$set(include = TRUE, echo = TRUE, warning = FALSE, message = FA
 ![Power Outages in Houston, Texas](blackout-images/APTOPIX_Severe_Weather_Texas_54199.jpg)
 
 
-A problem statement or question that your analysis will address
-Background on why this issue is important (involving an additional reference)
-
-
-
 # Winter Storm Uri
 
-On February of 2021, Winter Storm Uri enveloped and froze the entire state of Texas. Winter Storm Uri, a consequence the adverse combinations of atmopsheric phenomena, was the coldest winter storm for Texas since December 1989[@noaa2023]. Although not Texas' most extreme freeze, this harrowing event left Texans in a state of terror and survival. The storm's freezing temperatures destroyed the powergrid, leaving millions of Texans without power, and leading to 246 hypothermia induced deaths[@hollis2026]. In the Houston area, residents dealt with frozen and bursted pipes due to sub-zero temperatures and sustained many days without electricity.
+On February of 2021, Winter Storm Uri enveloped and froze the entire state of Texas. Winter Storm Uri, a consequence the adverse combinations of atmopsheric phenomena, was the coldest winter storm for Texas since December 1989[@noaa2023]. Although not Texas' most extreme freeze, this harrowing event left Texans in a state of terror and survival. The storm's freezing temperatures destroyed the powergrid, leaving millions of Texans without power, and leading to 246 hypothermia induced deaths[@hollis2026]. In the Houston area, residents dealt with frozen and bursted pipes due to sub-zero temperatures and sustained many days without electricity. For more background, check out these [engineering](https://www.youtube.com/watch?v=08mwXICY4JM&ab_channel=PracticalEngineering) and [political](https://www.youtube.com/watch?v=Zcrsgdl_hP0&ab_channel=Vox) perspectives.
+
+
+Primary analysis can be found on my [Github repository](https://github.com/edengonzalezz/extreme-weather-impact-analysis.git). In this, I use VIIRS data to detect differences in night lights before and after the Winter Uri Storm to identify areas that lost electric power.
+
+# Data 
+
+## Night lights
+
+Visible Infrared Imaging Radiometer Suite (VIIRS) data was provided through NASA's Level-1 and Atmospheric Archive & Distribution System Distributed Active Archive Center ([LAADS DAAC](https://ladsweb.modaps.eosdis.nasa.gov/)). This sensor is onboard the Suomi satellite and captures images of Earth day and night by using 22 different channels of light, of which are able to detect city lights. Specifically, this analysis uses the [VNP46A1](https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A1/) data product which is a daily, top-of-atmosphere (TOA), at-sensor nighttime radiance product from NASA's Black Marble Nighttime Lights Product Suite. 
+
+A specificity of NASA Earth data products is that they are distributed in 10x10 degree tiles in sinusoidal equal-area projection and such tiles are identified by their horizontal and vertical position in the grid. Due to this, Houston lies on the border of tiles h08v05 and h08v06. Therefore two tiles per date needed to be downloaded, as this analysis is meant for educational purposes. This analysis rests upon the following data files:
+
+- `VNP46A1.A2021038.h08v05.001.2021039064328.tif`: tile h08v05, collected on 2021-02-07
+- `VNP46A1.A2021038.h08v06.001.2021039064329.tif`: tile h08v06, collected on 2021-02-07
+- `VNP46A1.A2021047.h08v05.001.2021048091106.tif`: tile h08v05, collected on 2021-02-16
+- `VNP46A1.A2021047.h08v06.001.2021048091105.tif`: tile h08v06, collected on 2021-02-16
+
+In order to conduct proper analysis of the Huston area, I used st_mosaic to combine tiles based on their corresponding dates. Data was prepared for by Ruth Oliver. 
+
+
+## OpenStreetMap
+
+OpenStreetMap (OSM) is a collaborative project which creates publicly available geographic data of the world. Ingesting this data into a database where it can be subsetted and processed is a large undertaking. Fortunately, third party companies redistribute OSM data. 
+
+### Roads
+We used Geofabrik’s download sites to retrieve a shapefile of all highways in Texas and prepared a Geopackage (.gpkg file) containing just the subset of roads that intersect the Houston metropolitan area. 
+Road and building data come from [OpenStreetMap](https://planet.openstreetmap.org/) and was retrieved using [Geofrabrik's download sites](https://download.geofabrik.de/).
+
+The roads geopackage includes data on roads other than highways. However, we can avoid reading in data we don’t need by taking advantage of st_read’s ability to subset using a SQL query.
+
+Below is a SQL query that can be used as an argument in st_read:
 
 
 
-# Data sources
-VIIRS data was provided through NASA's Level-1 and Atmospheric Archive & Distribution System Distributed Active Archive Center (LAADS DAAC). This satellite captures images of Earth day and night by using 22 different channels of light, of which are able to detect city lights.
+Road data is used to minimize falsely identifying areas with reduced traffic as areas without power. 
+### Buildings 
+We can also obtain building data from OpenStreetMap. We again downloaded from Geofabrick and prepared a GeoPackage containing only houses in the Houston metropolitan area.
+Building data is used to find homes that intersect with areas that are estimated to have experienced power outages greater than 200 nW cm<sup>-2</sup> sr<sup>-1</sup>. 
+The buildings geopackage includes data on many types of buildings. As with the roads data, we can avoid reading in data we don’t need.
 
-Road and building data come from OpenStreetMap and was retrieved using Geofrabrik's download sites.
-
-Road data is used to minimize falsely identifying areas with reduced traffic as areas without power. Building data is used to find homes that intersect with areas that are estimated to have experienced power outages greater than 200 nW cm-2 sr-1.
-
+Below is a SQL query that can be used as an argument in st_read:
 
 ```{r libraries, echo=FALSE}
 # Data wrangling
@@ -50,9 +76,6 @@ library(stars)
 library(sf)
 library(terra)
 library(tmap)
-
-# Plotting 
-library(patchwork) 
 ```
 
 
@@ -77,7 +100,7 @@ feb16a <- read_stars(houston_tifs[3])
 feb16b <- read_stars(houston_tifs[4])
 ```
 
-```{r roads-data, echo=FALSE}
+```{r roads-data, results='hide', echo=FALSE}
 # Use SQL query to subset highways from road data
 # Define highways SQL query
 roads_query <- "SELECT * FROM gis_osm_roads_free_1 WHERE fclass='motorway'"
@@ -85,7 +108,7 @@ roads_query <- "SELECT * FROM gis_osm_roads_free_1 WHERE fclass='motorway'"
 highways <- st_read(file.path(data_dir, "gis_osm_roads_free_1.gpkg"), query = roads_query) 
 ```
 
-```{r buildings-data, echo=FALSE}
+```{r buildings-data, results='hide', echo=FALSE}
 # Use SQL query to subset homes from buildings data
 # Define homes SQL query
 buildings_query <- "SELECT * FROM gis_osm_buildings_a_free_1 WHERE (type IS NULL AND name IS NULL) OR type in ('residential', 'apartments', 'house', 'static_caravan', 'detached')"
@@ -94,17 +117,28 @@ homes <- st_read(file.path(data_dir, "gis_osm_buildings_a_free_1.gpkg"), query =
 ```
 
 
-want to make the raw data, that is not cropped to houston visible but i want the output folded. i think it would be best to keep the visuals centered on the houston area. 
+# Night lights
+
+
+I plotted the raw tiles below (click to expand). Since the main focus, on Huston, I cropped the tiles to a Huston area polygon.
+
+<details>
+<summary>Merged VIIRS tiles plot</summary>
+
 ```{r night-lights-combined, warning=FALSE, message=FALSE}
 # Merge rasters for both dates
+# Feb 7 is the pre-storm
 feb7 <- st_mosaic(feb7a, feb7b)
+# Feb 16 is the post-storm
 feb16 <- st_mosaic(feb16a, feb16b)
 
-# Make the output for this code foldable
+# Join both tiles along the date for side-by-side plotting
 pre_post <- c(feb7, feb16, along = "date")
-plot(pre_post, main = "VIIRIS Night Lights")
+# Plot the merged nighlight data side-by-side
+plot(pre_post, main = "VIIRS Night Lights")
 ```
 
+</details>
 
 ```{r crop-houston, warning=FALSE, message=FALSE}
 # Coordinates for houston area polygon
@@ -126,6 +160,14 @@ pre_post_houston <- c(pre_storm, post_storm, along = "date")
 plot(pre_post_houston, main = "Houston Night Lights")
 ```
 
+# Blackout Mask
+
+## find the change in night lights intensity (presumably) caused by the storm
+To find the difference in night light intensity, I leveraged the cell-by-cell algebra of raster data and substracted the February 17th (post-storm) raster from the February 6th (pre-storm) raster. Since post-storm should have lower values than pre-storm, values are negative, thus a pixels that contain values less than -200 are precisely the locations that experienced a drop of more than 200 nW cm<sup>-2</sup> sr<sup>-1</sup>. We are assuming that a difference greater than 200 nW cm<sup>-2</sup> sr<sup>-1</sup> experienced a blackout. Note: The inverse (February 6th - February 17th) is also equivalent, but would require a slightly different classification of values. Instead, we would want pixels that contain values that are greater than 200, as now all our values would be positive.
+
+To create the blackout mask, assign NA to pixels (i.e. the pixels that did not experience a drop of 200 nW cm<sup>-2</sup> sr<sup>-1</sup>). Vectorize the blackout mask.
+
+
 ```{r blackout-mask, warning=FALSE, message=FALSE}
 # Find the change in night lights  
 # Using the entire raster just in case 
@@ -142,6 +184,7 @@ vectorized_blackout <- st_as_sf(blackout_mask) |> st_make_valid()
 ```
 
 
+Crop mask to huston area 
 ```{r houston-blackout-mask, warning=FALSE, message=FALSE}
 # Crop the blackout dataset to the houston area
 houston_blackout <- st_crop(vectorized_blackout, houston)
@@ -150,11 +193,96 @@ houston_blackout <- st_crop(vectorized_blackout, houston)
 houston_blackout <- st_transform(houston_blackout, crs = st_crs(3083))
 ```
 
+Take a closer look at the vectorized blackout mask, cropped to the Houston area.
+<details>
+<summary>Blackout mask</summary>
+
+```{r plot-blackout-mask, warning=FALSE, message=FALSE}
+plot(houston_blackout, main = "All areas that experienced a difference\ngreater than 200 nW cm-2sr-1")
+```
+
+</details>
+
+# Highways
+
+Reproject the highways data. 
+```{r highways-reproject, results='hide', echo=FALSE}
+# Reproject highways to match houston_blackout CRS
+highways <- st_transform(highways, st_crs(houston_blackout))
+```
 
 
 
+```{r highways-crs-check, results='hide', echo=FALSE}
+# Verify that CRSs match
+if(st_crs(houston_blackout) == st_crs(highways)){
+  print("coordinate reference systems match!")
+}else{
+  warning("coordinate reference systems do NOT match")
+  print(paste("houston_blackout has ", st_crs(houston_blackout)$epsg, "EPSG"))
+  print(paste("highways has",  st_crs(highways)$epsg, "EPSG"))
+}
+```
+
+```{r highways-lights, warning=FALSE, message=FALSE}
+
+# Identify areas within 200 m of all highways
+highways_buffer <- st_buffer(highways, dist = units::set_units(200, "m"))
+# Connect all identified areas
+highways_200m <- st_union(highways_buffer)
 
 
+# Identify areas that are _futher_ than 200 m from highways
+blackout_no_highways <- st_difference(houston_blackout, highways_200m)
+
+cat("There were", nrow(blackout_no_highways), "areas that experienced a blackout that were farther than 200 m from a highway")
+```
+
+
+# Homes
+```{r homes-reproject, results='hide', echo=FALSE}
+# Reproject homes to match houston_blackout CRS
+homes <- st_transform(homes, st_crs(houston_blackout))
+```
+
+```{r homes-crs-check, results='hide', echo=FALSE}
+# Verify that CRSs match 
+if(st_crs(houston_blackout) == st_crs(homes)){
+  print("coordinate reference systems match!")
+}else{
+  warning("coordinate reference systems do NOT match")
+  print(paste("houston_blackout has ", st_crs(houston_blackout)$epsg, "EPSG"))
+  print(paste("highways has",  st_crs(homes)$epsg, "EPSG"))
+}
+```
+
+
+```{r homes-blackout, warning=FALSE, message=FALSE}
+# Crop homes to remove unnecessary data for faster processing
+houston_homes <- st_crop(homes, houston_blackout)
+
+# Select homes that overlaped with blackout areas (outside the 200 m buffer)
+blackout_homes <- houston_homes |> 
+  st_filter(y=blackout_no_highways, .predicate = st_intersects)
+
+cat("There were", nrow(blackout_homes), "homes that experienced power outages")
+```
+
+# Map homes that experienced power outages
+```{r homes-blackout-plot, warning=FALSE, message=FALSE}
+# Basemap
+tm_basemap("OpenStreetMap") +
+# Plot the homes that intersect with the blackout mask
+tm_shape(blackout_homes) +
+  tm_polygons(col = "darkred") +
+tm_title("Homes in Houston that experienced power outages") +
+tm_grid(lines = FALSE, labels.size = 0.4) +
+tm_scalebar(position = tm_pos_out("center", "bottom")) +     
+tm_compass(position = c("right", "top")) + 
+tm_credits("Source: NASA", position = tm_pos_out("center", "bottom")) + 
+tm_layout(frame.lwd = 0.4)
+
+```
 
 
 
@@ -162,9 +290,15 @@ houston_blackout <- st_transform(houston_blackout, crs = st_crs(3083))
 
 It appears that homes more to the east were impacted by power outages compared to the west. However, this may be an artifact of cloud cover. Satllite imagery is heavily impacted by atmospheric conditions. Storms are the product of atmospheric disturbances. Clouds in particular, even wind, can influence the quality of the satllite image. When looking at the light intensity on February 7, values do not exceed 9000 nW cm<sup>-2</sup> sr<sup>-1</sup>. However, the light intensity data for February 17 shows that values more tha 60000 nW cm<sup>-2</sup> sr<sup>-1</sup>. It is likely that the presence of cloud cover and strong winds impacted the values that the VIIRS data delivered. Further atmospheric corrections would ease their influence on the analysis, however that is beyond the course materials. 
 
+
+VNP46A1 contains uncorrected TOA radiance, it still includes atmospheric interference, stray light, and moonlight reflections. (https://worldbank.github.io/blackmarblepy/api/blackmarble.html) corrected data use VNP46A2 
+this happens often (https://www.nature.com/articles/s41598-026-42172-0_reference.pdf)
 # Future directions
 
 
+# References
+
+# Footnotes
 
 
 

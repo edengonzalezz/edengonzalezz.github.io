@@ -231,9 +231,25 @@ div.csl-indent {
    
   <ul>
   <li><a href="#winter-storm-uri" id="toc-winter-storm-uri" class="nav-link active" data-scroll-target="#winter-storm-uri">Winter Storm Uri</a></li>
-  <li><a href="#data-sources" id="toc-data-sources" class="nav-link" data-scroll-target="#data-sources">Data sources</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a>
+  <ul class="collapse">
+  <li><a href="#night-lights" id="toc-night-lights" class="nav-link" data-scroll-target="#night-lights">Night lights</a></li>
+  <li><a href="#openstreetmap" id="toc-openstreetmap" class="nav-link" data-scroll-target="#openstreetmap">OpenStreetMap</a>
+  <ul class="collapse">
+  <li><a href="#roads" id="toc-roads" class="nav-link" data-scroll-target="#roads">Roads</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#night-lights-1" id="toc-night-lights-1" class="nav-link" data-scroll-target="#night-lights-1">Night lights</a></li>
+  <li><a href="#blackout-mask" id="toc-blackout-mask" class="nav-link" data-scroll-target="#blackout-mask">Blackout Mask</a>
+  <ul class="collapse">
+  <li><a href="#find-the-change-in-night-lights-intensity-presumably-caused-by-the-storm" id="toc-find-the-change-in-night-lights-intensity-presumably-caused-by-the-storm" class="nav-link" data-scroll-target="#find-the-change-in-night-lights-intensity-presumably-caused-by-the-storm">find the change in night lights intensity (presumably) caused by the storm</a></li>
+  </ul></li>
+  <li><a href="#highways" id="toc-highways" class="nav-link" data-scroll-target="#highways">Highways</a></li>
+  <li><a href="#homes" id="toc-homes" class="nav-link" data-scroll-target="#homes">Homes</a></li>
+  <li><a href="#map-homes-that-experienced-power-outages" id="toc-map-homes-that-experienced-power-outages" class="nav-link" data-scroll-target="#map-homes-that-experienced-power-outages">Map homes that experienced power outages</a></li>
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
-  <li><a href="#future-directions" id="toc-future-directions" class="nav-link" data-scroll-target="#future-directions">Future directions</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  <li><a href="#footnotes" id="toc-footnotes" class="nav-link" data-scroll-target="#footnotes">Footnotes</a></li>
   </ul>
 </nav>
     </div>
@@ -250,51 +266,51 @@ div.csl-indent {
 <figcaption>Power Outages in Houston, Texas</figcaption>
 </figure>
 </div>
-<p>A problem statement or question that your analysis will address Background on why this issue is important (involving an additional reference)</p>
 <section id="winter-storm-uri" class="level1">
 <h1>Winter Storm Uri</h1>
-<p>On February of 2021, Winter Storm Uri enveloped and froze the entire state of Texas. Winter Storm Uri, a consequence the adverse combinations of atmopsheric phenomena, was the coldest winter storm for Texas since December 1989<span class="citation" data-cites="noaa2023">(<a href="#ref-noaa2023" role="doc-biblioref">NOAA 2023</a>)</span>. Although not Texas’ most extreme freeze, this harrowing event left Texans in a state of terror and survival. The storm’s freezing temperatures destroyed the powergrid, leaving millions of Texans without power, and leading to 246 hypothermia induced deaths<span class="citation" data-cites="hollis2026">(<a href="#ref-hollis2026" role="doc-biblioref">Hollis 2026</a>)</span>. In the Houston area, residents dealt with frozen and bursted pipes due to sub-zero temperatures and sustained many days without electricity.</p>
+<p>On February of 2021, Winter Storm Uri enveloped and froze the entire state of Texas. Winter Storm Uri, a consequence the adverse combinations of atmopsheric phenomena, was the coldest winter storm for Texas since December 1989<span class="citation" data-cites="noaa2023">(<a href="#ref-noaa2023" role="doc-biblioref">NOAA 2023</a>)</span>. Although not Texas’ most extreme freeze, this harrowing event left Texans in a state of terror and survival. The storm’s freezing temperatures destroyed the powergrid, leaving millions of Texans without power, and leading to 246 hypothermia induced deaths<span class="citation" data-cites="hollis2026">(<a href="#ref-hollis2026" role="doc-biblioref">Hollis 2026</a>)</span>. In the Houston area, residents dealt with frozen and bursted pipes due to sub-zero temperatures and sustained many days without electricity. For more background, check out these <a href="https://www.youtube.com/watch?v=08mwXICY4JM&amp;ab_channel=PracticalEngineering">engineering</a> and <a href="https://www.youtube.com/watch?v=Zcrsgdl_hP0&amp;ab_channel=Vox">political</a> perspectives.</p>
+<p>Primary analysis can be found on my <a href="https://github.com/edengonzalezz/extreme-weather-impact-analysis.git">Github repository</a>. In this, I use VIIRS data to detect differences in night lights before and after the Winter Uri Storm to identify areas that lost electric power.</p>
 </section>
-<section id="data-sources" class="level1">
-<h1>Data sources</h1>
-<p>VIIRS data was provided through NASA’s Level-1 and Atmospheric Archive &amp; Distribution System Distributed Active Archive Center (LAADS DAAC). This satellite captures images of Earth day and night by using 22 different channels of light, of which are able to detect city lights.</p>
-<p>Road and building data come from OpenStreetMap and was retrieved using Geofrabrik’s download sites.</p>
-<p>Road data is used to minimize falsely identifying areas with reduced traffic as areas without power. Building data is used to find homes that intersect with areas that are estimated to have experienced power outages greater than 200 nW cm-2 sr-1.</p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>Reading query `SELECT * FROM gis_osm_roads_free_1 WHERE fclass='motorway''
-from data source `/Users/edengonzalez/Desktop/MEDS/git/eds223-assignments/extreme-weather-impact-analysis/data/gis_osm_roads_free_1.gpkg' 
-  using driver `GPKG'
-Simple feature collection with 6085 features and 10 fields
-Geometry type: LINESTRING
-Dimension:     XY
-Bounding box:  xmin: -96.50429 ymin: 29.00174 xmax: -94.39619 ymax: 30.50886
-Geodetic CRS:  WGS 84</code></pre>
-</div>
-</div>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>Reading query `SELECT * FROM gis_osm_buildings_a_free_1 WHERE (type IS NULL AND name IS NULL) OR type in ('residential', 'apartments', 'house', 'static_caravan', 'detached')'
-from data source `/Users/edengonzalez/Desktop/MEDS/git/eds223-assignments/extreme-weather-impact-analysis/data/gis_osm_buildings_a_free_1.gpkg' 
-  using driver `GPKG'
-Simple feature collection with 475941 features and 5 fields
-Geometry type: MULTIPOLYGON
-Dimension:     XY
-Bounding box:  xmin: -96.50055 ymin: 29.00344 xmax: -94.53285 ymax: 30.50393
-Geodetic CRS:  WGS 84</code></pre>
-</div>
-</div>
-<p>want to make the raw data, that is not cropped to houston visible but i want the output folded. i think it would be best to keep the visuals centered on the houston area.</p>
+<section id="data" class="level1">
+<h1>Data</h1>
+<section id="night-lights" class="level2">
+<h2 class="anchored" data-anchor-id="night-lights">Night lights</h2>
+<p>Visible Infrared Imaging Radiometer Suite (VIIRS) data was provided through NASA’s Level-1 and Atmospheric Archive &amp; Distribution System Distributed Active Archive Center (<a href="https://ladsweb.modaps.eosdis.nasa.gov/">LAADS DAAC</a>). This sensor is onboard the Suomi satellite and captures images of Earth day and night by using 22 different channels of light, of which are able to detect city lights. Specifically, this analysis uses the <a href="https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A1/">VNP46A1</a> data product which is a daily, top-of-atmosphere (TOA), at-sensor nighttime radiance product from NASA’s Black Marble Nighttime Lights Product Suite.</p>
+<p>A specificity of NASA Earth data products is that they are distributed in 10x10 degree tiles in sinusoidal equal-area projection and such tiles are identified by their horizontal and vertical position in the grid. Due to this, Houston lies on the border of tiles h08v05 and h08v06. Therefore two tiles per date needed to be downloaded, as this analysis is meant for educational purposes. This analysis rests upon the following data files: - <code>VNP46A1.A2021038.h08v05.001.2021039064328.tif</code>: tile h08v05, collected on 2021-02-07 - <code>VNP46A1.A2021038.h08v06.001.2021039064329.tif</code>: tile h08v06, collected on 2021-02-07 - <code>VNP46A1.A2021047.h08v05.001.2021048091106.tif</code>: tile h08v05, collected on 2021-02-16 - <code>VNP46A1.A2021047.h08v06.001.2021048091105.tif</code>: tile h08v06, collected on 2021-02-16</p>
+<p>In order to conduct proper analysis of the Huston area, I used st_mosaic to combine tiles based on their corresponding dates. Data was prepared for by Ruth Oliver.</p>
+</section>
+<section id="openstreetmap" class="level2">
+<h2 class="anchored" data-anchor-id="openstreetmap">OpenStreetMap</h2>
+<p>OpenStreetMap (OSM) is a collaborative project which creates publicly available geographic data of the world. Ingesting this data into a database where it can be subsetted and processed is a large undertaking. Fortunately, third party companies redistribute OSM data.</p>
+<section id="roads" class="level3">
+<h3 class="anchored" data-anchor-id="roads">Roads</h3>
+<p>We used Geofabrik’s download sites to retrieve a shapefile of all highways in Texas and prepared a Geopackage (.gpkg file) containing just the subset of roads that intersect the Houston metropolitan area. Road and building data come from <a href="https://planet.openstreetmap.org/">OpenStreetMap</a> and was retrieved using <a href="https://download.geofabrik.de/">Geofrabrik’s download sites</a>.</p>
+<p>The roads geopackage includes data on roads other than highways. However, we can avoid reading in data we don’t need by taking advantage of st_read’s ability to subset using a SQL query.</p>
+<p>Below is a SQL query that can be used as an argument in st_read:</p>
+<p>Road data is used to minimize falsely identifying areas with reduced traffic as areas without power. ### Buildings We can also obtain building data from OpenStreetMap. We again downloaded from Geofabrick and prepared a GeoPackage containing only houses in the Houston metropolitan area. Building data is used to find homes that intersect with areas that are estimated to have experienced power outages greater than 200 nW cm<sup>-2</sup> sr<sup>-1</sup>. The buildings geopackage includes data on many types of buildings. As with the roads data, we can avoid reading in data we don’t need.</p>
+<p>Below is a SQL query that can be used as an argument in st_read:</p>
+</section>
+</section>
+</section>
+<section id="night-lights-1" class="level1">
+<h1>Night lights</h1>
+<details>
+<summary>
+VIIRS tiles plot
+</summary>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge rasters for both dates</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>feb7 <span class="ot">&lt;-</span> <span class="fu">st_mosaic</span>(feb7a, feb7b)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>feb16 <span class="ot">&lt;-</span> <span class="fu">st_mosaic</span>(feb16a, feb16b)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Make the output for this code foldable</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>pre_post <span class="ot">&lt;-</span> <span class="fu">c</span>(feb7, feb16, <span class="at">along =</span> <span class="st">"date"</span>)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pre_post, <span class="at">main =</span> <span class="st">"VIIRIS Night Lights"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Merge rasters for both dates</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Feb 7 is the pre-storm</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>feb7 <span class="ot">&lt;-</span> <span class="fu">st_mosaic</span>(feb7a, feb7b)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Feb 16 is the post-storm</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>feb16 <span class="ot">&lt;-</span> <span class="fu">st_mosaic</span>(feb16a, feb16b)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Join both tiles along the date for side-by-side plotting</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>pre_post <span class="ot">&lt;-</span> <span class="fu">c</span>(feb7, feb16, <span class="at">along =</span> <span class="st">"date"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the merged nighlight data side-by-side</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pre_post, <span class="at">main =</span> <span class="st">"VIIRS Night Lights"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -304,26 +320,27 @@ Geodetic CRS:  WGS 84</code></pre>
 </div>
 </div>
 </div>
+</details>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Coordinates for houston area polygon</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (-96.5, 29), (-96.5, 30.5), (-94.5, 30.5), (-94.5, 29) </span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a bounding box from Hustoon area coordinates, make it match the CRS of the rasters</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>bbox <span class="ot">&lt;-</span> <span class="fu">st_bbox</span>(<span class="fu">c</span>(<span class="at">xmin =</span> <span class="sc">-</span><span class="fl">96.5</span>, <span class="at">xmax =</span> <span class="sc">-</span><span class="fl">94.5</span>, <span class="at">ymin =</span> <span class="dv">29</span>, <span class="at">ymax =</span> <span class="fl">30.5</span>), <span class="at">crs =</span> <span class="fu">st_crs</span>(feb16))</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Houston area polygon</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>houston <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(<span class="fu">st_as_sfc</span>(bbox))</span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Crop rasters to houston area, for early visualizations </span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>pre_storm <span class="ot">&lt;-</span> <span class="fu">st_crop</span>(feb7, houston)</span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>post_storm <span class="ot">&lt;-</span> <span class="fu">st_crop</span>(feb16, houston)</span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine for plotting</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>pre_post_houston <span class="ot">&lt;-</span> <span class="fu">c</span>(pre_storm, post_storm, <span class="at">along =</span> <span class="st">"date"</span>)</span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot alongside </span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pre_post_houston, <span class="at">main =</span> <span class="st">"Houston Night Lights"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Coordinates for houston area polygon</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (-96.5, 29), (-96.5, 30.5), (-94.5, 30.5), (-94.5, 29) </span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a bounding box from Hustoon area coordinates, make it match the CRS of the rasters</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>bbox <span class="ot">&lt;-</span> <span class="fu">st_bbox</span>(<span class="fu">c</span>(<span class="at">xmin =</span> <span class="sc">-</span><span class="fl">96.5</span>, <span class="at">xmax =</span> <span class="sc">-</span><span class="fl">94.5</span>, <span class="at">ymin =</span> <span class="dv">29</span>, <span class="at">ymax =</span> <span class="fl">30.5</span>), <span class="at">crs =</span> <span class="fu">st_crs</span>(feb16))</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Houston area polygon</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>houston <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(<span class="fu">st_as_sfc</span>(bbox))</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Crop rasters to houston area, for early visualizations </span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>pre_storm <span class="ot">&lt;-</span> <span class="fu">st_crop</span>(feb7, houston)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>post_storm <span class="ot">&lt;-</span> <span class="fu">st_crop</span>(feb16, houston)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine for plotting</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>pre_post_houston <span class="ot">&lt;-</span> <span class="fu">c</span>(pre_storm, post_storm, <span class="at">along =</span> <span class="st">"date"</span>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot alongside </span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pre_post_houston, <span class="at">main =</span> <span class="st">"Houston Night Lights"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -333,46 +350,145 @@ Geodetic CRS:  WGS 84</code></pre>
 </div>
 </div>
 </div>
+</section>
+<section id="blackout-mask" class="level1">
+<h1>Blackout Mask</h1>
+<section id="find-the-change-in-night-lights-intensity-presumably-caused-by-the-storm" class="level2">
+<h2 class="anchored" data-anchor-id="find-the-change-in-night-lights-intensity-presumably-caused-by-the-storm">find the change in night lights intensity (presumably) caused by the storm</h2>
+<p>To find the difference in night light intensity, I leveraged the cell-by-cell algebra of raster data and substracted the February 17th (post-storm) raster from the February 6th (pre-storm) raster. Since post-storm should have lower values than pre-storm, values are negative, thus a pixels that contain values less than -200 are precisely the locations that experienced a drop of more than 200 nW cm<sup>-2</sup> sr<sup>-1</sup>. We are assuming that a difference greater than 200 nW cm<sup>-2</sup> sr<sup>-1</sup> experienced a blackout. Note: The inverse (February 6th - February 17th) is also equivalent, but would require a slightly different classification of values. Instead, we would want pixels that contain values that are greater than 200, as now all our values would be positive.</p>
+<p>To create the blackout mask, assign NA to pixels (i.e.&nbsp;the pixels that did not experience a drop of 200 nW cm<sup>-2</sup> sr<sup>-1</sup>). Vectorize the blackout mask.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Find the change in night lights  </span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Using the entire raster just in case </span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>difference <span class="ot">&lt;-</span> feb16 <span class="sc">-</span> feb7</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Classifying a difference greater than 200 nW cm-2sr-1 as a blackout (presumably) caused by the storm</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>blackout_mask <span class="ot">&lt;-</span> difference <span class="sc">&lt;</span> <span class="sc">-</span><span class="dv">200</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign NAs to places that experienced drops less than 200 nW cm-2sr-1</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>blackout_mask[<span class="sc">!</span>blackout_mask] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Vectorize blackout mask</span></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>vectorized_blackout <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(blackout_mask) <span class="sc">|&gt;</span> <span class="fu">st_make_valid</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Find the change in night lights  </span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Using the entire raster just in case </span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>difference <span class="ot">&lt;-</span> feb16 <span class="sc">-</span> feb7</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Classifying a difference greater than 200 nW cm-2sr-1 as a blackout (presumably) caused by the storm</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>blackout_mask <span class="ot">&lt;-</span> difference <span class="sc">&lt;</span> <span class="sc">-</span><span class="dv">200</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Assign NAs to places that experienced drops less than 200 nW cm-2sr-1</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>blackout_mask[<span class="sc">!</span>blackout_mask] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Vectorize blackout mask</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>vectorized_blackout <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(blackout_mask) <span class="sc">|&gt;</span> <span class="fu">st_make_valid</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+<p>Crop mask to huston area</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Crop the blackout dataset to the houston area</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>houston_blackout <span class="ot">&lt;-</span> <span class="fu">st_crop</span>(vectorized_blackout, houston)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproject to NAD83 / Texas Centric Albers Equal Area</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>houston_blackout <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(houston_blackout, <span class="at">crs =</span> <span class="fu">st_crs</span>(<span class="dv">3083</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Crop the blackout dataset to the houston area</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>houston_blackout <span class="ot">&lt;-</span> <span class="fu">st_crop</span>(vectorized_blackout, houston)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproject to NAD83 / Texas Centric Albers Equal Area</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>houston_blackout <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(houston_blackout, <span class="at">crs =</span> <span class="fu">st_crs</span>(<span class="dv">3083</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
+</div>
+Take a closer look at the vectorized blackout mask, cropped to the Houston area.
+<details>
+<summary>
+Blackout mask
+</summary>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(houston_blackout, <span class="at">main =</span> <span class="st">"All areas that experienced a difference</span><span class="sc">\n</span><span class="st">greater than 200 nW cm-2sr-1"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/plot-blackout-mask-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</details>
+</section>
+</section>
+<section id="highways" class="level1">
+<h1>Highways</h1>
+<p>Reproject the highways data.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Identify areas within 200 m of all highways</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>highways_buffer <span class="ot">&lt;-</span> <span class="fu">st_buffer</span>(highways, <span class="at">dist =</span> units<span class="sc">::</span><span class="fu">set_units</span>(<span class="dv">200</span>, <span class="st">"m"</span>))</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Connect all identified areas</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>highways_200m <span class="ot">&lt;-</span> <span class="fu">st_union</span>(highways_buffer)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Identify areas that are _futher_ than 200 m from highways</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>blackout_no_highways <span class="ot">&lt;-</span> <span class="fu">st_difference</span>(houston_blackout, highways_200m)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"There were"</span>, <span class="fu">nrow</span>(blackout_no_highways), <span class="st">"areas that experienced a blackout that were farther than 200 m from a highway"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>There were 7247 areas that experienced a blackout that were farther than 200 m from a highway</code></pre>
+</div>
+</div>
+</section>
+<section id="homes" class="level1">
+<h1>Homes</h1>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Crop homes to remove unnecessary data for faster processing</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>houston_homes <span class="ot">&lt;-</span> <span class="fu">st_crop</span>(homes, houston_blackout)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Select homes that overlaped with blackout areas (outside the 200 m buffer)</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>blackout_homes <span class="ot">&lt;-</span> houston_homes <span class="sc">|&gt;</span> </span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_filter</span>(<span class="at">y=</span>blackout_no_highways, <span class="at">.predicate =</span> st_intersects)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"There were"</span>, <span class="fu">nrow</span>(blackout_homes), <span class="st">"homes that experienced power outages"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>There were 157408 homes that experienced power outages</code></pre>
+</div>
+</div>
+</section>
+<section id="map-homes-that-experienced-power-outages" class="level1">
+<h1>Map homes that experienced power outages</h1>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Basemap</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_basemap</span>(<span class="st">"OpenStreetMap"</span>) <span class="sc">+</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the homes that intersect with the blackout mask</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_shape</span>(blackout_homes) <span class="sc">+</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">col =</span> <span class="st">"darkred"</span>) <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_title</span>(<span class="st">"Homes in Houston that experienced power outages"</span>) <span class="sc">+</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_grid</span>(<span class="at">lines =</span> <span class="cn">FALSE</span>, <span class="at">labels.size =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">"center"</span>, <span class="st">"bottom"</span>)) <span class="sc">+</span>     </span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_compass</span>(<span class="at">position =</span> <span class="fu">c</span>(<span class="st">"right"</span>, <span class="st">"top"</span>)) <span class="sc">+</span> </span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_credits</span>(<span class="st">"Source: NASA"</span>, <span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">"center"</span>, <span class="st">"bottom"</span>)) <span class="sc">+</span> </span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_layout</span>(<span class="at">frame.lwd =</span> <span class="fl">0.4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/homes-blackout-plot-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
 <section id="discussion" class="level1">
 <h1>Discussion</h1>
 <p>It appears that homes more to the east were impacted by power outages compared to the west. However, this may be an artifact of cloud cover. Satllite imagery is heavily impacted by atmospheric conditions. Storms are the product of atmospheric disturbances. Clouds in particular, even wind, can influence the quality of the satllite image. When looking at the light intensity on February 7, values do not exceed 9000 nW cm<sup>-2</sup> sr<sup>-1</sup>. However, the light intensity data for February 17 shows that values more tha 60000 nW cm<sup>-2</sup> sr<sup>-1</sup>. It is likely that the presence of cloud cover and strong winds impacted the values that the VIIRS data delivered. Further atmospheric corrections would ease their influence on the analysis, however that is beyond the course materials.</p>
+<p>VNP46A1 contains uncorrected TOA radiance, it still includes atmospheric interference, stray light, and moonlight reflections. (https://worldbank.github.io/blackmarblepy/api/blackmarble.html) corrected data use VNP46A2 this happens often (https://www.nature.com/articles/s41598-026-42172-0_reference.pdf) # Future directions</p>
 </section>
-<section id="future-directions" class="level1">
+<section id="references" class="level1">
+<h1>References</h1>
+</section>
+<section id="footnotes" class="level1">
 
 
 
 
 </section>
 
-<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Future directions</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Footnotes</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-hollis2026" class="csl-entry" role="listitem">
 Hollis, Matt. 2026. <span>“Winter Storm Uri: Five Years Later.”</span> March 17. <a href="https://baytownsun.com/local/winter-storm-uri-five-years-later/article_8736096b-d92e-4fdf-80dc-9f535b0359b2.html">https://baytownsun.com/local/winter-storm-uri-five-years-later/article_8736096b-d92e-4fdf-80dc-9f535b0359b2.html</a>.
 </div>
