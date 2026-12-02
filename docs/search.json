@@ -32,7 +32,7 @@
     "href": "posts.html",
     "title": "My Blog",
     "section": "",
-    "text": "Scars of the Eaton & Palisades Fires\n\n\n\n\n\n\n\n\nEden Gonzalez\n\n\n\n\n\n\n\n\n\n\n\n\nCyanobacteria Abundance and Dominance\n\n\n\nMEDS\n\nAlgae\n\nR\n\nStatistics\n\n\n\nTemperature & Cyanobacteria in the Tualatin River Basin\n\n\n\n\n\nDec 9, 2026\n\n\nEden Gonzalez\n\n\n\n\n\n\n\n\n\n\n\n\nExtreme Weather Impact Analysis\n\n\n\nMEDS\n\nEnergy\n\nR\n\n\n\nPower outages in Houston, Texas February 2021\n\n\n\n\n\nDec 2, 2026\n\n\nEden Gonzalez\n\n\n\n\n\n\n\n\n\n\n\n\nSomething’s Fishy\n\n\n\nMEDS\n\nInternational\n\n\n\nData Bias in Catch Estimates in Mozambique\n\n\n\n\n\nNov 11, 2026\n\n\nEden Gonzalez\n\n\n\n\n\nNo matching items"
+    "text": "Cyanobacteria Abundance and Dominance\n\n\n\nMEDS\n\nAlgae\n\nR\n\nStatistics\n\n\n\nTemperature & Cyanobacteria in the Tualatin River Basin\n\n\n\n\n\nDec 9, 2026\n\n\nEden Gonzalez\n\n\n\n\n\n\n\n\n\n\n\n\nScars of the Eaton & Palisades Fires\n\n\n\nMEDS\n\nFires\n\nPython\n\n\n\nExploring the impact of Fires in Los Angeles County\n\n\n\n\n\nDec 2, 2026\n\n\nEden Gonzalez\n\n\n\n\n\n\n\n\n\n\n\n\nExtreme Weather Impact Analysis\n\n\n\nMEDS\n\nEnergy\n\nR\n\n\n\nPower outages in Houston, Texas February 2021\n\n\n\n\n\nDec 2, 2026\n\n\nEden Gonzalez\n\n\n\n\n\n\n\n\n\n\n\n\nSomething’s Fishy\n\n\n\nMEDS\n\nInternational\n\n\n\nData Bias in Catch Estimates in Mozambique\n\n\n\n\n\nNov 11, 2026\n\n\nEden Gonzalez\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/2026-11-04-ethics-blog/index.html",
@@ -123,7 +123,7 @@
     "href": "posts/2026-12-02-texas-blackout/index.html#night-lights",
     "title": "Extreme Weather Impact Analysis",
     "section": "Night lights",
-    "text": "Night lights\nVisible Infrared Imaging Radiometer Suite (VIIRS) data was provided through NASA’s Level-1 and Atmospheric Archive & Distribution System Distributed Active Archive Center (LAADS DAAC). This sensor is onboard the Suomi satellite and captures images of Earth day and night by using 22 different channels of light, of which are able to detect city lights. Specifically, this analysis uses the VNP46A1 data product which is a daily, top-of-atmosphere (TOA), at-sensor nighttime radiance product from NASA’s Black Marble Nighttime Lights Product Suite.\nA specificity of NASA Earth data products is that they are distributed in 10x10 degree tiles in sinusoidal equal-area projection and such tiles are identified by their horizontal and vertical position in the grid. Due to this, Houston lies on the border of tiles h08v05 and h08v06. Therefore two tiles per date needed to be downloaded, as this analysis is meant for educational purposes. This analysis rests upon the following data files: - VNP46A1.A2021038.h08v05.001.2021039064328.tif: tile h08v05, collected on 2021-02-07 - VNP46A1.A2021038.h08v06.001.2021039064329.tif: tile h08v06, collected on 2021-02-07 - VNP46A1.A2021047.h08v05.001.2021048091106.tif: tile h08v05, collected on 2021-02-16 - VNP46A1.A2021047.h08v06.001.2021048091105.tif: tile h08v06, collected on 2021-02-16\nIn order to conduct proper analysis of the Huston area, I used st_mosaic to combine tiles based on their corresponding dates. Data was prepared for by Ruth Oliver."
+    "text": "Night lights\nVisible Infrared Imaging Radiometer Suite (VIIRS) data was provided through NASA’s Level-1 and Atmospheric Archive & Distribution System Distributed Active Archive Center (LAADS DAAC). This sensor is onboard the Suomi satellite and captures images of Earth day and night by using 22 different channels of light, of which are able to detect city lights. Specifically, this analysis uses the VNP46A1 data product which is a daily, top-of-atmosphere (TOA), at-sensor nighttime radiance product from NASA’s Black Marble Nighttime Lights Product Suite.\nA specificity of NASA Earth data products is that they are distributed in 10x10 degree tiles in sinusoidal equal-area projection and such tiles are identified by their horizontal and vertical position in the grid. Due to this, Houston lies on the border of tiles h08v05 and h08v06. Therefore two tiles per date needed to be downloaded, as this analysis is meant for educational purposes. This analysis rests upon the following data files:\n\nVNP46A1.A2021038.h08v05.001.2021039064328.tif: tile h08v05, collected on 2021-02-07\nVNP46A1.A2021038.h08v06.001.2021039064329.tif: tile h08v06, collected on 2021-02-07\nVNP46A1.A2021047.h08v05.001.2021048091106.tif: tile h08v05, collected on 2021-02-16\nVNP46A1.A2021047.h08v06.001.2021048091105.tif: tile h08v06, collected on 2021-02-16\n\nIn order to conduct proper analysis of the Huston area, I used st_mosaic to combine tiles based on their corresponding dates. Data was prepared for by Ruth Oliver."
   },
   {
     "objectID": "posts/2026-12-02-texas-blackout/index.html#openstreetmap",
@@ -142,9 +142,9 @@
   {
     "objectID": "posts/2026-12-02-eaton-palisades-fires/hwk4-task2-false-color-GONZALEZ.html",
     "href": "posts/2026-12-02-eaton-palisades-fires/hwk4-task2-false-color-GONZALEZ.html",
-    "title": "Visualizing fire scars",
+    "title": "Scars of the Eaton & Palisades Fires",
     "section": "",
-    "text": "Author: Eden Gonzalez\nRepository: https://github.com/edengonzalezz/eds220-hwk4.git"
+    "text": "Exploring the impact of Fires in Los Angeles County"
   },
   {
     "objectID": "posts/2026-12-02-eaton-palisades-fires/hwk4-task2-false-color-GONZALEZ.html#about",

@@ -276,7 +276,13 @@ div.csl-indent {
 <section id="night-lights" class="level2">
 <h2 class="anchored" data-anchor-id="night-lights">Night lights</h2>
 <p>Visible Infrared Imaging Radiometer Suite (VIIRS) data was provided through NASA’s Level-1 and Atmospheric Archive &amp; Distribution System Distributed Active Archive Center (<a href="https://ladsweb.modaps.eosdis.nasa.gov/">LAADS DAAC</a>). This sensor is onboard the Suomi satellite and captures images of Earth day and night by using 22 different channels of light, of which are able to detect city lights. Specifically, this analysis uses the <a href="https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A1/">VNP46A1</a> data product which is a daily, top-of-atmosphere (TOA), at-sensor nighttime radiance product from NASA’s Black Marble Nighttime Lights Product Suite.</p>
-<p>A specificity of NASA Earth data products is that they are distributed in 10x10 degree tiles in sinusoidal equal-area projection and such tiles are identified by their horizontal and vertical position in the grid. Due to this, Houston lies on the border of tiles h08v05 and h08v06. Therefore two tiles per date needed to be downloaded, as this analysis is meant for educational purposes. This analysis rests upon the following data files: - <code>VNP46A1.A2021038.h08v05.001.2021039064328.tif</code>: tile h08v05, collected on 2021-02-07 - <code>VNP46A1.A2021038.h08v06.001.2021039064329.tif</code>: tile h08v06, collected on 2021-02-07 - <code>VNP46A1.A2021047.h08v05.001.2021048091106.tif</code>: tile h08v05, collected on 2021-02-16 - <code>VNP46A1.A2021047.h08v06.001.2021048091105.tif</code>: tile h08v06, collected on 2021-02-16</p>
+<p>A specificity of NASA Earth data products is that they are distributed in 10x10 degree tiles in sinusoidal equal-area projection and such tiles are identified by their horizontal and vertical position in the grid. Due to this, Houston lies on the border of tiles h08v05 and h08v06. Therefore two tiles per date needed to be downloaded, as this analysis is meant for educational purposes. This analysis rests upon the following data files:</p>
+<ul>
+<li><code>VNP46A1.A2021038.h08v05.001.2021039064328.tif</code>: tile h08v05, collected on 2021-02-07</li>
+<li><code>VNP46A1.A2021038.h08v06.001.2021039064329.tif</code>: tile h08v06, collected on 2021-02-07</li>
+<li><code>VNP46A1.A2021047.h08v05.001.2021048091106.tif</code>: tile h08v05, collected on 2021-02-16</li>
+<li><code>VNP46A1.A2021047.h08v06.001.2021048091105.tif</code>: tile h08v06, collected on 2021-02-16</li>
+</ul>
 <p>In order to conduct proper analysis of the Huston area, I used st_mosaic to combine tiles based on their corresponding dates. Data was prepared for by Ruth Oliver.</p>
 </section>
 <section id="openstreetmap" class="level2">
@@ -294,9 +300,10 @@ div.csl-indent {
 </section>
 <section id="night-lights-1" class="level1">
 <h1>Night lights</h1>
+<p>I plotted the raw tiles below (click to expand). Since the main focus, on Huston, I cropped the tiles to a Huston area polygon.</p>
 <details>
 <summary>
-VIIRS tiles plot
+Merged VIIRS tiles plot
 </summary>
 <div class="cell">
 <details class="code-fold">
