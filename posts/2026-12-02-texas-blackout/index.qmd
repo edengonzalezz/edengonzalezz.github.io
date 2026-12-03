@@ -53,19 +53,11 @@ OpenStreetMap (OSM) is a collaborative project which creates publicly available 
 We used Geofabrik’s download sites to retrieve a shapefile of all highways in Texas and prepared a Geopackage (.gpkg file) containing just the subset of roads that intersect the Houston metropolitan area. 
 Road and building data come from [OpenStreetMap](https://planet.openstreetmap.org/) and was retrieved using [Geofrabrik's download sites](https://download.geofabrik.de/).
 
-The roads geopackage includes data on roads other than highways. However, we can avoid reading in data we don’t need by taking advantage of st_read’s ability to subset using a SQL query.
+The roads geopackage includes data on roads other than highways. However, we can avoid reading in data we don’t need by taking advantage of `st_read`'s ability to subset using a SQL query. The subsetted highways data is used to minimize falsely identifying areas with reduced traffic as areas without power.
 
-Below is a SQL query that can be used as an argument in st_read:
-
-
-
-Road data is used to minimize falsely identifying areas with reduced traffic as areas without power. 
 ### Buildings 
-We can also obtain building data from OpenStreetMap. We again downloaded from Geofabrick and prepared a GeoPackage containing only houses in the Houston metropolitan area.
-Building data is used to find homes that intersect with areas that are estimated to have experienced power outages greater than 200 nW cm<sup>-2</sup> sr<sup>-1</sup>. 
-The buildings geopackage includes data on many types of buildings. As with the roads data, we can avoid reading in data we don’t need.
 
-Below is a SQL query that can be used as an argument in st_read:
+The building data was also obtained from OpenStreetMap ans was also downloaded from Geofabrick and prepared a GeoPackage containing only houses in the Houston metropolitan area. Building data is used to find homes that intersect with areas that are estimated to have experienced power outages greater than 200 nW cm<sup>-2</sup> sr<sup>-1</sup>. The buildings geopackage includes data on many types of buildings. Similar to the roads data, we can avoid reading in data we don’t need by using a SQL query to subset homes from other buildings. 
 
 ```{r libraries, echo=FALSE}
 # Data wrangling
@@ -160,9 +152,42 @@ pre_post_houston <- c(pre_storm, post_storm, along = "date")
 plot(pre_post_houston, main = "Houston Night Lights")
 ```
 
+The raw data reveals surprising details. The Huston Night Lights 2 represents the raw VIIRS data post storm (Feburary 16). However, it appears brighter. Perhaps there chaotic atmospheric conditions influenced the data?
+
+Due to this surprising difference, I removed values greater than 3000 nW cm-2sr-1. Anything higher than this value is highly unrealistic as even in some of the brightest areas in the US such as the Las Vegas Strip, VIIRS radiance values for not surpass 200 nW cm-2sr-1. ([Check out this light pollution map, use the VIIRIS tile](https://www.lightpollutionmap.info/#zoom=5.22&lat=37.2962&lon=-112.1708&state=eyJiYXNlbWFwIjoiTGF5ZXJCaW5nUm9hZCIsIm92ZXJsYXkiOiJ2aWlyc18yMDI1Iiwib3ZlcmxheWNvbG9yIjpmYWxzZSwib3ZlcmxheW9wYWNpdHkiOiI2MCIsImZlYXR1cmVzb3BhY2l0eSI6Ijg1In0=))
+
+```{r}
+# Remove the unrealistic values for plotting purposes
+pre_storm[pre_storm > 3000] <- NA
+post_storm[post_storm > 3000] <- NA
+
+# Combine into one object for plotting
+pre_post_storms <- c(pre_storm, post_storm)
+names(pre_post_storms) <- c("Pre-Storm", "Post-Storm")
+
+# Create custom color ramp
+nightlight_colors <- colorRampPalette(c("black", "darkblue", "darkorchid3", "deeppink", "orange", "gold", "yellow"))
+
+
+# Create maps to compare night light intensities before and after the first two storms
+tm_shape(pre_post_storms) +
+  tm_raster(col.free = FALSE,
+            col.scale = tm_scale_continuous(values = nightlight_colors(100)),
+            col.legend = tm_legend(orientation = "portrait", title = "nW cm-2sr-1", position = tm_pos_out("right", "center"))) +
+  tm_title("Pre-Storm Night Lights in Houston") +
+  tm_grid(lines = FALSE, labels.size = 0.4) +
+  tm_scalebar(position = tm_pos_out("center", "bottom")) +     
+  tm_compass(position = c("right", "top"), color.dark = "lightblue", text.color = "white") + 
+  tm_credits("Source: NASA", position = tm_pos_out("center", "bottom")) +
+  tm_layout(frame.lwd = 0.4)
+```
+
+Now, the differences in the raster data is clearer. 
+
 # Blackout Mask
 
-## find the change in night lights intensity (presumably) caused by the storm
+## Change in night light intensity
+
 To find the difference in night light intensity, I leveraged the cell-by-cell algebra of raster data and substracted the February 17th (post-storm) raster from the February 6th (pre-storm) raster. Since post-storm should have lower values than pre-storm, values are negative, thus a pixels that contain values less than -200 are precisely the locations that experienced a drop of more than 200 nW cm<sup>-2</sup> sr<sup>-1</sup>. We are assuming that a difference greater than 200 nW cm<sup>-2</sup> sr<sup>-1</sup> experienced a blackout. Note: The inverse (February 6th - February 17th) is also equivalent, but would require a slightly different classification of values. Instead, we would want pixels that contain values that are greater than 200, as now all our values would be positive.
 
 To create the blackout mask, assign NA to pixels (i.e. the pixels that did not experience a drop of 200 nW cm<sup>-2</sup> sr<sup>-1</sup>). Vectorize the blackout mask.
@@ -184,7 +209,8 @@ vectorized_blackout <- st_as_sf(blackout_mask) |> st_make_valid()
 ```
 
 
-Crop mask to huston area 
+Now that we have created a vectorized blackout mask, we can crop it to the huston area. This 
+
 ```{r houston-blackout-mask, warning=FALSE, message=FALSE}
 # Crop the blackout dataset to the houston area
 houston_blackout <- st_crop(vectorized_blackout, houston)
@@ -194,14 +220,11 @@ houston_blackout <- st_transform(houston_blackout, crs = st_crs(3083))
 ```
 
 Take a closer look at the vectorized blackout mask, cropped to the Houston area.
-<details>
-<summary>Blackout mask</summary>
-
 ```{r plot-blackout-mask, warning=FALSE, message=FALSE}
 plot(houston_blackout, main = "All areas that experienced a difference\ngreater than 200 nW cm-2sr-1")
 ```
 
-</details>
+
 
 # Highways
 
@@ -238,8 +261,25 @@ blackout_no_highways <- st_difference(houston_blackout, highways_200m)
 cat("There were", nrow(blackout_no_highways), "areas that experienced a blackout that were farther than 200 m from a highway")
 ```
 
+Visualize the 7247 areas that experienced a blackout. In this analysis, areas refers to seperate polygons that were detected to have experienced a blackout that do not intersect with highways. These areas (polygons) differ in sizes in this scenario. 
+
+```{r}
+# Add a basemap for better orientation 
+tm_basemap("OpenStreetMap") +
+# Plot the homes that intersect with the blackout mask
+tm_shape(blackout_no_highways) +
+  tm_polygons(col = "darkred") +
+tm_title("Areas in Houston that experienced power outages") +
+tm_grid(lines = FALSE, labels.size = 0.4) +
+tm_scalebar(position = tm_pos_out("center", "bottom")) +     
+tm_compass(position = c("right", "top")) + 
+tm_credits("Source: NASA", position = tm_pos_out("center", "bottom")) + 
+tm_layout(frame.lwd = 0.4)
+```
 
 # Homes
+
+In those blackout areas, how many homes were impacted? To answer this, I combined the subsetted OpenStreetMap `homes` data set with the blackout areas that were not influenced by differences in traffic. I reprojected their coordinate reference systems to ensure I am working in the same coordinate systems.   
 ```{r homes-reproject, results='hide', echo=FALSE}
 # Reproject homes to match houston_blackout CRS
 homes <- st_transform(homes, st_crs(houston_blackout))
@@ -256,7 +296,7 @@ if(st_crs(houston_blackout) == st_crs(homes)){
 }
 ```
 
-
+Before finding the homes that intersect with the blackout, I first cropped the homes data set to the blackout data. Then, I proceeded to select homes that overlapped with the blackout. 
 ```{r homes-blackout, warning=FALSE, message=FALSE}
 # Crop homes to remove unnecessary data for faster processing
 houston_homes <- st_crop(homes, houston_blackout)
@@ -268,13 +308,13 @@ blackout_homes <- houston_homes |>
 cat("There were", nrow(blackout_homes), "homes that experienced power outages")
 ```
 
-# Map homes that experienced power outages
+I then plotted the homes that intersected with the blackout mask over a map of Huston. 
 ```{r homes-blackout-plot, warning=FALSE, message=FALSE}
 # Basemap
 tm_basemap("OpenStreetMap") +
 # Plot the homes that intersect with the blackout mask
 tm_shape(blackout_homes) +
-  tm_polygons(col = "darkred") +
+  tm_polygons(col = "red") +
 tm_title("Homes in Houston that experienced power outages") +
 tm_grid(lines = FALSE, labels.size = 0.4) +
 tm_scalebar(position = tm_pos_out("center", "bottom")) +     
@@ -286,17 +326,23 @@ tm_layout(frame.lwd = 0.4)
 
 
 
+
 # Discussion 
 
 It appears that homes more to the east were impacted by power outages compared to the west. However, this may be an artifact of cloud cover. Satllite imagery is heavily impacted by atmospheric conditions. Storms are the product of atmospheric disturbances. Clouds in particular, even wind, can influence the quality of the satllite image. When looking at the light intensity on February 7, values do not exceed 9000 nW cm<sup>-2</sup> sr<sup>-1</sup>. However, the light intensity data for February 17 shows that values more tha 60000 nW cm<sup>-2</sup> sr<sup>-1</sup>. It is likely that the presence of cloud cover and strong winds impacted the values that the VIIRS data delivered. Further atmospheric corrections would ease their influence on the analysis, however that is beyond the course materials. 
 
+# Limitations with remotely sensed data 
+VNP46A1 contains uncorrected TOA radiance, it still includes atmospheric interference, stray light, and moonlight reflections.([World Bank](https://worldbank.github.io/blackmarblepy/api/blackmarble.html)).
+Having remotely sensed data is often susceptible to major distortions in data due to atmospheric interference ([Liu et al.](https://repository.library.noaa.gov/view/noaa/71546)). For more accurate anaysis, future analysis should consider using VNP46A2 data as it could yield less unrealistic values. However, atmospheric conditions of the magnitude of Winter Storm Uri are likely to be quite challenging to remove and still causing slightly skewed values in the data. 
 
-VNP46A1 contains uncorrected TOA radiance, it still includes atmospheric interference, stray light, and moonlight reflections. (https://worldbank.github.io/blackmarblepy/api/blackmarble.html) corrected data use VNP46A2 
-this happens often (https://www.nature.com/articles/s41598-026-42172-0_reference.pdf)
 # Future directions
 
 
 # References
+Blackmarble Package. https://worldbank.github.io/blackmarblepy/api/blackmarble.html. Accessed 2 Dec. 2026.
+
+Liu, Qian, et al. A Preliminary Assessment of the VIIRS Cloud Top and Base Height Environmental Data Record Reprocessing. MDPI AG, 2025, https://doi.org/10.3390/rs17061036.
+
 
 # Footnotes
 
