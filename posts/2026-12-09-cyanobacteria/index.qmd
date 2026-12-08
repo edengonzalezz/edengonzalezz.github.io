@@ -6,7 +6,7 @@ categories: [MEDS, Algae, R, Statistics]
 bibliography: references.bib
 citation:
     url: https://edengonzalezz.github.io/posts/2026-12-09-cyanobacteria-temperature/
-image: cyano-images/05232023-Algae.jpg
+image: cyano-images/cyano-saskia.png
 draft: false
 ---
 
