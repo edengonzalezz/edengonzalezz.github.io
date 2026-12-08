@@ -490,7 +490,7 @@ Blackout polygons map
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldTopoMap"</span>) <span class="sc">+</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the blackout mask</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_shape</span>(houston_blackout) <span class="sc">+</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">col =</span> <span class="st">"slateblue4"</span>) <span class="sc">+</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">col =</span> <span class="st">"darkred"</span>) <span class="sc">+</span></span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_title</span>(<span class="st">"Areas that experienced differences</span><span class="sc">\n</span><span class="st">greater than 200 nW cm²sr⁻¹"</span>) <span class="sc">+</span></span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_grid</span>(<span class="at">lines =</span> <span class="cn">FALSE</span>, <span class="at">labels.size =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">"center"</span>, <span class="st">"bottom"</span>)) <span class="sc">+</span>     </span>
@@ -542,7 +542,7 @@ Blackout polygons map
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_basemap</span>(<span class="st">"Esri.WorldTopoMap"</span>) <span class="sc">+</span></span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the homes that intersect with the blackout mask</span></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_shape</span>(blackout_no_highways) <span class="sc">+</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">col =</span> <span class="st">"slateblue4"</span>) <span class="sc">+</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tm_polygons</span>(<span class="at">col =</span> <span class="st">"darkred"</span>) <span class="sc">+</span></span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_title</span>(<span class="st">"Areas in Houston that experienced power outages"</span>) <span class="sc">+</span></span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_grid</span>(<span class="at">lines =</span> <span class="cn">FALSE</span>, <span class="at">labels.size =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="fu">tm_scalebar</span>(<span class="at">position =</span> <span class="fu">tm_pos_out</span>(<span class="st">"center"</span>, <span class="st">"bottom"</span>)) <span class="sc">+</span>     </span>
@@ -593,8 +593,8 @@ Areas
 <h1>Homes</h1>
 <section id="homes-that-experienced-power-outages" class="level3">
 <h3 class="anchored" data-anchor-id="homes-that-experienced-power-outages">Homes that experienced power outages</h3>
-<p>I combined the subsetted OpenStreetMap <code>homes</code> data set with the blackout areas that were not influenced by differences in traffic. I reprojected their coordinate reference systems to ensure I am working in the same coordinate systems.</p>
-<p>Before finding the homes that intersect with the blackout, I first cropped the homes data set to the blackout data. Then, I proceeded to select homes that overlapped with the blackout.</p>
+<p>I combined the subsetted OpenStreetMap <code>homes</code> dataset with the blackout areas that were not influenced by differences in traffic. I reprojected their coordinate reference systems to ensure I am working in the same coordinate systems.</p>
+<p>Before finding the homes that intersect with the blackout, I first cropped the homes dataset to the blackout data. Then, I proceeded to select homes that overlapped with the blackout.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>

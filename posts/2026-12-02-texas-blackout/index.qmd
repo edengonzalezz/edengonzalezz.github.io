@@ -255,7 +255,7 @@ I then plotted the blackout polygons to see all the areas that experienced a dif
 tm_basemap("Esri.WorldTopoMap") +
 # Plot the blackout mask
 tm_shape(houston_blackout) +
-  tm_polygons(col = "slateblue4") +
+  tm_polygons(col = "darkred") +
 tm_title("Areas that experienced differences\ngreater than 200 nW cm²sr⁻¹") +
 tm_grid(lines = FALSE, labels.size = 0.4) +
 tm_scalebar(position = tm_pos_out("center", "bottom")) +     
@@ -312,7 +312,7 @@ Visualize the 7247 areas that experienced a blackout.
 tm_basemap("Esri.WorldTopoMap") +
 # Plot the homes that intersect with the blackout mask
 tm_shape(blackout_no_highways) +
-  tm_polygons(col = "slateblue4") +
+  tm_polygons(col = "darkred") +
 tm_title("Areas in Houston that experienced power outages") +
 tm_grid(lines = FALSE, labels.size = 0.4) +
 tm_scalebar(position = tm_pos_out("center", "bottom")) +     
@@ -343,7 +343,7 @@ sum(areas_km2)
 
 ### Homes that experienced power outages
 
-I combined the subsetted OpenStreetMap `homes` data set with the blackout areas that were not influenced by differences in traffic. I reprojected their coordinate reference systems to ensure I am working in the same coordinate systems.   
+I combined the subsetted OpenStreetMap `homes` dataset with the blackout areas that were not influenced by differences in traffic. I reprojected their coordinate reference systems to ensure I am working in the same coordinate systems.   
 ```{r homes-reproject, results='hide', echo=FALSE}
 # Reproject homes to match houston_blackout CRS
 homes <- st_transform(homes, st_crs(houston_blackout))
@@ -360,7 +360,7 @@ if(st_crs(houston_blackout) == st_crs(homes)){
 }
 ```
 
-Before finding the homes that intersect with the blackout, I first cropped the homes data set to the blackout data. Then, I proceeded to select homes that overlapped with the blackout. 
+Before finding the homes that intersect with the blackout, I first cropped the homes dataset to the blackout data. Then, I proceeded to select homes that overlapped with the blackout. 
 ```{r homes-blackout, warning=FALSE, message=FALSE}
 # Crop homes to remove unnecessary data for faster processing
 houston_homes <- st_crop(homes, houston_blackout)
