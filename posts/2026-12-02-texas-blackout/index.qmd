@@ -38,7 +38,7 @@ Primary analysis can be found on my [GitHub repository](https://github.com/edeng
 
 ## Night lights
 
-Visible Infrared Imaging Radiometer Suite (VIIRS) data was provided through NASA's Level-1 and Atmospheric Archive & Distribution System Distributed Active Archive Center ([LAADS DAAC](https://ladsweb.modaps.eosdis.nasa.gov/)). This sensor is onboard the Suomi satellite and captures images of Earth day and night by using 22 different light channels, some of which can detect city lights. Specifically, this analysis uses the [VNP46A1](https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A1/) data product, which is a daily, top-of-atmosphere (TOA), at-sensor nighttime radiance product from NASA's Black Marble Nighttime Lights Product Suite. 
+Visible Infrared Imaging Radiometer Suite (VIIRS) data was provided through NASA's Level-1 and Atmospheric Archive & Distribution System Distributed Active Archive Center ([LAADS DAAC](https://ladsweb.modaps.eosdis.nasa.gov/)). This sensor is onboard the Suomi satellite and captures images of Earth day and night by using 22 different light channels, some of which can detect city lights. Specifically, this analysis uses the [VNP46A1](https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A1/) data product, which is a daily, top-of-atmosphere (TOA), at-sensor nighttime radiance product from NASA's Black Marble Nighttime Lights Product Suite [@nasa2024]. 
 
 A specificity of NASA Earth data products is that they are distributed in 10x10 degree tiles in sinusoidal equal-area projection and such tiles are identified by their horizontal and vertical position in the grid. Due to this, Houston lies on the border of tiles h08v05 and h08v06. Therefore, two tiles per date needed to be downloaded, as this analysis is meant for educational purposes. This analysis rests upon the following data files:
 
@@ -194,7 +194,7 @@ I plotted the tiles on the same scale to best visualize the difference in nightt
 ```{r}
 # Combine into one object for plotting
 pre_post_storms <- c(pre_storm, post_storm)
-names(pre_post_storms) <- c("Pre-Storm (Feb 7)", "Post-Storm Feb 16)")
+names(pre_post_storms) <- c("Pre-Storm (Feb 7)", "Post-Storm (Feb 16)")
 
 # Color ramp
 nightlight_colors <- colorRampPalette(c("black", "darkblue", "darkorchid3", "deeppink3", "orange", "gold", "yellow"))
@@ -203,7 +203,7 @@ nightlight_colors <- colorRampPalette(c("black", "darkblue", "darkorchid3", "dee
 tm_shape(pre_post_storms) +
   tm_raster(col.free = FALSE,
             col.scale = tm_scale_continuous_log1p(values = nightlight_colors(100)),
-            col.legend = tm_legend(orientation = "landscape", title = "Nightime radiance (nW cm²sr⁻¹)", position = tm_pos_out("center", "bottom"), frame.lwd = 0.4)) +
+            col.legend = tm_legend(orientation = "landscape", title = "Nightime radiance (nW cm2sr-1)", position = tm_pos_out("center", "bottom"), frame.lwd = 0.4)) +
   tm_title("Pre and Post Storm Night Lights in Houston") +
   tm_credits("Source: NASA Earth Explorer", position = tm_pos_out("center", "bottom", pos.h = "right", pos.v = "center")) +
   tm_grid(lines = FALSE, labels.size = 0.4) +
@@ -413,12 +413,12 @@ Approximately 1197.89 km<sup>2</sup> experienced a power outage. In that area, t
 # Limitations  
 
 
-This analysis used VNP46A1 data which  contains uncorrected TOA radiance, it still includes atmospheric interference, stray light, and moonlight reflections.([Blackmarble](https://worldbank.github.io/blackmarblepy/api/blackmarble.html)). Having remotely sensed data is often susceptible to major distortions in data due to atmospheric interference ([Liu et al.](https://repository.library.noaa.gov/view/noaa/71546)). Since storms are the product of strong atmospheric conditions, the imagery from during the week of Winter Storm Uri contained elevated noise. Specifically, it is likely that the presence of cloud cover, snow, and strong winds caused higher overall nighttime radiance values for the post-storm.  
+This analysis used VNP46A1 data which  contains uncorrected TOA radiance, it still includes atmospheric interference, stray light, and moonlight reflection [@blackmarble]. Having remotely sensed data is often susceptible to major distortions in data due to atmospheric interference [@liuquan2025]. Since storms are the product of strong atmospheric conditions, the imagery from during the week of Winter Storm Uri contained elevated noise. Specifically, it is likely that the presence of cloud cover, snow, and strong winds caused higher overall nighttime radiance values for the post-storm.  
 
 
 # Future directions
 
-For more accurate analysis, future work should consider using [VNP46A2](https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A2) data as it could yield less noisy data. However, atmospheric conditions of the magnitude of Winter Storm Uri are likely to be quite challenging to remove and still causing slightly irregular values in the data. 
+For more accurate analysis, future work should consider using [VNP46A2](https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A2) data as it is already atmospherically corrected which may yield less noisy data [@nasa2025]. However, atmospheric conditions of the magnitude of Winter Storm Uri are likely to be quite challenging to remove and still causing slightly irregular values in the data. 
 
 Additionally, there are socio-economic dimensions that this analysis did not explore. Future analysis could investigate the relationship between income, race, and blackout status. This could reveal if the blackout events disproportionately affected low-income households, and/or communities of color. Another avenue of analysis could be distance from different types of energy sources. This could highlight disparities in energy equity and other blind spots in energy infrastructure planning.
 
@@ -426,17 +426,9 @@ Additionally, there are socio-economic dimensions that this analysis did not exp
 
 
 # References
-Blackmarble Package. [https://worldbank.github.io/blackmarblepy/api/blackmarble.html](https://worldbank.github.io/blackmarblepy/api/blackmarble.html). Accessed 2 Dec. 2026.
-
-Liu, Qian, et al. A Preliminary Assessment of the VIIRS Cloud Top and Base Height Environmental Data Record Reprocessing. MDPI AG, 2025, [https://doi.org/10.3390/rs17061036](https://doi.org/10.3390/rs17061036).
-
-NASA VIIRS Land Science Investigator-led Processing System. “VIIRS/NPP Daily Gridded Day Night Band 500 m Linear Lat Lon Grid Night.” NASA Level 1 and Atmosphere Archive and Distribution System Distributed Active Archive Center, 2024. DOI.org (Datacite), [https://doi.org/10.5067/VIIRS/VNP46A1.002](https://doi.org/10.5067/VIIRS/VNP46A1.002).
-
-NASA VIIRS Land Science Investigator-led Processing System. “VIIRS/NPP Gap-Filled Lunar BRDF-Adjusted Nighttime Lights Daily L3 Global 500m Linear Lat Lon Grid.” NASA Level 1 and Atmosphere Archive and Distribution System Distributed Active Archive Center, 2025. DOI.org (Datacite), [https://doi.org/10.5067/VIIRS/VNP46A2.002](https://doi.org/10.5067/VIIRS/VNP46A2.002).
 
 
 
-# Footnotes
 
 
 
