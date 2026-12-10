@@ -19,7 +19,7 @@ knitr::opts_chunk$set(include = TRUE, echo = TRUE, warning = FALSE, message = FA
 ```
 
 
-![Power Outages in Houston, Texas](blackout-images/APTOPIX_Severe_Weather_Texas_54199.jpg)
+![Frozen power lines - Billie Currie Photography](blackout-images/GettyImages-110904734-Frozen+Power+Lines.jpeg)
 
 
 # Winter Storm Uri & Texas power grid
