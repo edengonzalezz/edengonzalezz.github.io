@@ -266,7 +266,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><img src="fires-images/75.jpeg" class="img-fluid"></p>
 <section id="analyzing-the-eaton-and-palisades-fire-perimeters" class="level1">
 <h1>Analyzing the Eaton and Palisades Fire Perimeters</h1>
-<p>This project contains two analyses of the Eaton and Palisades Fires that occurred in Los Angeles in Janurary of 2025.</p>
+<p>This project contains two analyses of the Eaton and Palisades Fires that occurred in Los Angeles in January of 2025.</p>
 <ul>
 <li><p><strong>Part 1: Visualizing fire scars through false color imagery</strong> combines Landsat surface reflectance and fire perimeter vector data to create a false color map of the residual fire scars</p></li>
 <li><p><strong>Part 2: Land cover statistics within fire perimeters</strong> combines Landsat land classification and fire perimeter vector data to classify land cover within both fire perimeters</p></li>
@@ -279,13 +279,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="about">About</h2>
 <section id="purpose" class="level3">
 <h3 class="anchored" data-anchor-id="purpose">Purpose</h3>
-<p>Create true and false color imagery to visualize the fire scars of the Eaton and Palisades fires in Los Angeles County in January 2025. The purpose of this notebook is to create a false color image of the Eaton and Palisades Fires using remote sensing data to highlight the fire scars and explore how coding and data visualization support large-scale environmental monitoring. Overall, the workflow shows expected procedures (data expoloration, coordinate reference system wrangling, mapping) for remote sensing analysis in Python.</p>
+<p>In the evening of</p>
+<p>Create true and false color imagery to visualize the fire scars of the Eaton and Palisades fires in Los Angeles County in January 2025. The purpose of this notebook is to create a false color image of the Eaton and Palisades Fires using remote sensing data to highlight the fire scars and explore how coding and data visualization support large-scale environmental monitoring. Overall, the workflow shows expected procedures (data exploration, coordinate reference system wrangling, mapping) for remote sensing analysis in Python.</p>
 </section>
 <section id="highlights" class="level3">
 <h3 class="anchored" data-anchor-id="highlights">Highlights</h3>
 <ul>
 <li>Use fundamental spatial processing packages such as: <code>geopandas</code>, <code>xarray</code>, <code>rioxarray</code></li>
-<li>Inital geospatial data exploration and matching coordinate reference systems</li>
+<li>Initial geospatial data exploration and matching coordinate reference systems</li>
 <li>Plot shapefiles and raster data independently and together</li>
 <li>Create and compare true and false color imagery</li>
 </ul>
@@ -293,7 +294,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="datasets" class="level3">
 <h3 class="anchored" data-anchor-id="datasets">Datasets</h3>
 <ul>
-<li><p>The satellite data used for this analysis comes from Microsoft’s Landsat Collection 2 Level-2 Dataset. Data from this dataset is atmospherically corrected surface reflectance data that was collected by the Landsat 8 satllite. The Landsat image taken in January of 2025 contains 5 bands (red, green, blue, near-infrared, and shortwave infrared). The image was clipped to the greater Los Angeles County area which contains the fire perimeters. See more <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2">here</a>.</p></li>
+<li><p>The satellite data used for this analysis comes from Microsoft’s Landsat Collection 2 Level-2 Dataset. Data from this dataset is atmospherically corrected surface reflectance data that was collected by the Landsat 8 satellite. The Landsat image taken in January of 2025 contains 5 bands (red, green, blue, near-infrared, and shortwave infrared). The image was clipped to the greater Los Angeles County area which contains the fire perimeters. See more <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2">here</a>.</p></li>
 <li><p>Data for the Eaton and Palisades Fire perimeters were provided by the Los Angeles County. Specifically, the fire perimeters were extracted from CAL FIRE’s Historical Perimeter dataset. They note that the boundary polygons were dissolved for each fire to create a single fire burn perimeter. See more <a href="https://egis-lacounty.hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about">here</a>.</p></li>
 </ul>
 </section>
@@ -403,9 +404,9 @@ Load packages and data
 </div>
 </div>
 </div>
-<div id="81f181eb" class="cell" data-execution_count="71">
+<div id="81f181eb" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load Palisades fire perimeter</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fp <span class="op">=</span> os.path.join(data_dir,<span class="st">'Palisades_Perimieter_20250121'</span>,<span class="st">'Palisades_Perimieter_20250121.shp'</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>fp <span class="op">=</span> os.path.join(data_dir,<span class="st">'Palisades_Perimeter_20250121'</span>,<span class="st">'Palisades_Perimeter_20250121.shp'</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>palisades <span class="op">=</span> gpd.read_file(fp)</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Make sure it was loaded by seeing the first couple of rows</span></span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>palisades.head()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>

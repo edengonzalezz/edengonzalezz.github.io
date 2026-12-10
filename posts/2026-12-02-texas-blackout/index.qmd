@@ -2,7 +2,7 @@
 title: "Extreme Weather Impact Analysis"
 description:  Power outages in Houston, Texas February 2021
 date: 12-02-26
-categories: [MEDS, Remote Sensiing, Energy, R]
+categories: [MEDS, Remote Sensing, Energy, R]
 bibliography: references.bib
 citation:
     url: https://edengonzalezz.github.io/posts/2026-12-02-extreme-weather/
@@ -22,20 +22,25 @@ knitr::opts_chunk$set(include = TRUE, echo = TRUE, warning = FALSE, message = FA
 ![Power Outages in Houston, Texas](blackout-images/APTOPIX_Severe_Weather_Texas_54199.jpg)
 
 
-# Winter Storm Uri
+# Winter Storm Uri & Texas power grid
 
-On February of 2021, Winter Storm Uri enveloped and froze the entire state of Texas. Winter Storm Uri, a consequence the adverse combinations of atmopsheric phenomena, was the coldest winter storm for Texas since December 1989[@noaa2023]. Although not Texas' most extreme freeze, this harrowing event left Texans in a state of terror and survival. The storm's freezing temperatures destroyed the powergrid, leaving millions of Texans without power, and leading to 246 hypothermia induced deaths[@hollis2026]. In the Houston area, residents dealt with frozen and bursted pipes due to sub-zero temperatures and sustained many days without electricity. For more background, check out these [engineering](https://www.youtube.com/watch?v=08mwXICY4JM&ab_channel=PracticalEngineering) and [political](https://www.youtube.com/watch?v=Zcrsgdl_hP0&ab_channel=Vox) perspectives.
+In February of 2021, Winter Storm Uri enveloped and froze the entire state of Texas. Winter Storm Uri, a consequence of the adverse combinations of atmospheric phenomena, was the coldest winter storm for Texas since December 1989^[@noaa2023]. Although not Texas' most extreme freeze, this freezing temperature left Texans in a state of terror and survival. 
 
+These frigid temperatures froze Texas' electric infrastructure. Simultaneously, as Texans struggled to stay warm, they turned to their heaters to escape the cold. The sudden increase of electricity demand far exceeded the Texas power grid's worsening capacity and left millions of Texans without power^[@adams-heard2021]. These blackout events led to 246 hypothermia induced deaths^[@hollis2026]. 
 
-Primary analysis can be found on my [Github repository](https://github.com/edengonzalezz/extreme-weather-impact-analysis.git). In this, I use VIIRS data to detect differences in night lights before and after the Winter Uri Storm to identify areas that lost electric power.
+Many pointed to the failure of renewable energy sources to produce enough electricity^[@nelson2026], however, the reality is that these deadly circumstances were brought forth by the unique characteristics of Texas' electric infrastructure. Texas' power grid is unique as it is the only state in the continental United States that has an independent power grid. This independence has come at a cost of a deregulated energy grid, lacking weather resilience and natural disaster preparedness^[@idriss2021]. 
+
+In the Houston area, residents dealt with frozen and bursted pipes due to sub-zero temperatures and sustained many days without electricity. For more background, check out these [engineering](https://www.youtube.com/watch?v=08mwXICY4JM&ab_channel=PracticalEngineering) and [political](https://www.youtube.com/watch?v=Zcrsgdl_hP0&ab_channel=Vox) perspectives.
+
+Primary analysis can be found on my [GitHub repository](https://github.com/edengonzalezz/extreme-weather-impact-analysis.git). In this, I use VIIRS data to detect differences in night lights before and after the Winter Storm Uri to identify areas that lost electric power.
 
 # Data 
 
 ## Night lights
 
-Visible Infrared Imaging Radiometer Suite (VIIRS) data was provided through NASA's Level-1 and Atmospheric Archive & Distribution System Distributed Active Archive Center ([LAADS DAAC](https://ladsweb.modaps.eosdis.nasa.gov/)). This sensor is onboard the Suomi satellite and captures images of Earth day and night by using 22 different channels of light, of which are able to detect city lights. Specifically, this analysis uses the [VNP46A1](https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A1/) data product which is a daily, top-of-atmosphere (TOA), at-sensor nighttime radiance product from NASA's Black Marble Nighttime Lights Product Suite. 
+Visible Infrared Imaging Radiometer Suite (VIIRS) data was provided through NASA's Level-1 and Atmospheric Archive & Distribution System Distributed Active Archive Center ([LAADS DAAC](https://ladsweb.modaps.eosdis.nasa.gov/)). This sensor is onboard the Suomi satellite and captures images of Earth day and night by using 22 different light channels, some of which can detect city lights. Specifically, this analysis uses the [VNP46A1](https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A1/) data product, which is a daily, top-of-atmosphere (TOA), at-sensor nighttime radiance product from NASA's Black Marble Nighttime Lights Product Suite. 
 
-A specificity of NASA Earth data products is that they are distributed in 10x10 degree tiles in sinusoidal equal-area projection and such tiles are identified by their horizontal and vertical position in the grid. Due to this, Houston lies on the border of tiles h08v05 and h08v06. Therefore two tiles per date needed to be downloaded, as this analysis is meant for educational purposes. This analysis rests upon the following data files:
+A specificity of NASA Earth data products is that they are distributed in 10x10 degree tiles in sinusoidal equal-area projection and such tiles are identified by their horizontal and vertical position in the grid. Due to this, Houston lies on the border of tiles h08v05 and h08v06. Therefore, two tiles per date needed to be downloaded, as this analysis is meant for educational purposes. This analysis rests upon the following data files:
 
 - `VNP46A1.A2021038.h08v05.001.2021039064328.tif`: tile h08v05, collected on 2021-02-07
 - `VNP46A1.A2021038.h08v06.001.2021039064329.tif`: tile h08v06, collected on 2021-02-07
@@ -45,20 +50,20 @@ A specificity of NASA Earth data products is that they are distributed in 10x10 
 
 ## OpenStreetMap
 
-OpenStreetMap (OSM) is a collaborative project which creates publicly available geographic data of the world. Ingesting this data into a database where it can be subsetted and processed is a large undertaking. Fortunately, third party companies redistribute OSM data. 
+OpenStreetMap (OSM) is a collaborative project that creates publicly available geographic data of the world. Ingesting this data into a database where it can be subsetted and processed is a large undertaking. Fortunately, third party companies redistribute OSM data. 
 
 ### Roads
-We used Geofabrik’s download sites to retrieve a shapefile of all highways in Texas and prepared a Geopackage (.gpkg file) containing just the subset of roads that intersect the Houston metropolitan area. 
-Road and building data come from [OpenStreetMap](https://planet.openstreetmap.org/) and was retrieved using [Geofrabrik's download sites](https://download.geofabrik.de/).
+We used Geofabrik’s download sites to retrieve a shapefile of all highways in Texas and prepared a GeoPackage (.gpkg file) containing just the subset of roads that intersect the Houston metropolitan area. 
+Road and building data come from [OpenStreetMap](https://planet.openstreetmap.org/) and were retrieved using [Geofabrik's download sites](https://download.geofabrik.de/).
 
-The roads geopackage includes data on roads other than highways. However, we can avoid reading in data we don’t need by taking advantage of `st_read`'s ability to subset using a SQL query. The subsetted highways data is used to minimize falsely identifying areas with reduced traffic as areas without power.
+The roads GeoPackage includes data on roads other than highways. However, we can avoid reading in data we don’t need by taking advantage of `st_read`'s ability to subset using a SQL query. The subsetted highways data is used to minimize falsely identifying areas with reduced traffic as areas without power.
 
 ### Buildings 
 
-The building data was also obtained from OpenStreetMap ans was also downloaded from Geofabrick and prepared a GeoPackage containing only houses in the Houston metropolitan area. Building data is used to find homes that intersect with areas that are estimated to have experienced power outages greater than 200 nW cm<sup>-2</sup> sr<sup>-1</sup>. The buildings geopackage includes data on many types of buildings. Similar to the roads data, we can avoid reading in data we don’t need by using a SQL query to subset homes from other buildings. 
+The building data was also obtained from OpenStreetMap and downloaded from Geofabrick and prepared a GeoPackage containing only houses in the Houston metropolitan area. Building data is used to find homes that intersect with areas that are estimated to have experienced power outages greater than 200 nW cm<sup>-2</sup> sr<sup>-1</sup>. The buildings GeoPackage includes data on many types of buildings. Similar to the roads data, we can avoid reading in data we don’t need by using a SQL query to subset homes from other buildings. 
 
 
-Data was prepared for by [Ruth Oliver](https://bren.ucsb.edu/people/ruth-oliver). 
+Data was prepared by [Ruth Oliver](https://bren.ucsb.edu/people/ruth-oliver). 
 
 
 ```{r libraries, echo=FALSE}
@@ -129,13 +134,15 @@ feb16 <- st_mosaic(feb16a, feb16b)
 
 # Join both tiles along the date for side-by-side plotting
 pre_post <- c(feb7, feb16, along = "date")
-# Plot the merged nighlight data side-by-side
-plot(pre_post, main = "VIIRS Night Lights")
+# Add titles to plots 
+pre_post <- st_set_dimensions(pre_post, "date", values = (c("Pre-Storm (Feb 7)", "Post-Storm (Feb 16)")))
+# Plot the merged nightlight data side-by-side
+plot(pre_post)
 ```
 </details>
 
 
-The tiles are large and cover much more than the Houston area. The bottom right corners of the tiles respresent night light data from the Gulf of Mexico. Thus, I cropped the raw tiles to a Huston area polygon for closer initial inspection of the radiance values.
+The tiles are large and cover much more than the Houston area. The bottom right corners of the tiles represents night light data from the Gulf of Mexico. Thus, I cropped the raw tiles to a Houston area polygon for closer initial inspection of the radiance values.
 
 <details>
 <summary>Cropped VIIRS tiles plot</summary>
@@ -144,7 +151,7 @@ The tiles are large and cover much more than the Houston area. The bottom right 
 # Coordinates for houston area polygon
 # (-96.5, 29), (-96.5, 30.5), (-94.5, 30.5), (-94.5, 29) 
 
-# Create a bounding box from Hustoon area coordinates, make it match the CRS of the rasters
+# Create a bounding box from Houston area coordinates, make it match the CRS of the rasters
 bbox <- st_bbox(c(xmin = -96.5, xmax = -94.5, ymin = 29, ymax = 30.5), crs = st_crs(feb16))
 
 # Houston area polygon
@@ -156,8 +163,9 @@ post_storm <- st_crop(feb16, houston)
 
 # Combine for plotting
 pre_post_houston <- c(pre_storm, post_storm, along = "date")
+pre_post_houston <- st_set_dimensions(pre_post_houston, "date", values = (c("Pre-Storm (Feb 7)", "Post-Storm (Feb 16)")))
 # Plot alongside 
-plot(pre_post_houston, main = "Houston Night Lights")
+plot(pre_post_houston)
 ```
 
 I also took a look at the summary statistics of the nighttime radiance values pre-storm (February 7) and post-storm (February 16). 
@@ -174,7 +182,7 @@ The summary statistics confirm that the pre-storm data is brighter than the pre-
 
 </details>
 
-The post-storm map contains higher nighttime radiance values, which is counter-intuitive to our analysis. Additionally, the post-storm plot also appears hazier. These are artifacts of the storm. The brightness values may be influenced by the storm clouds and the thick snow cover that the storm brought forth. With this in mind, the VIIRS data from Feburary 16 proivides clearest image of the Houston Area within the stroms' date range. Moving forward, it is important to know that there is noise in the data that we must consider. 
+The post-storm map contains higher nighttime radiance values, which is counter-intuitive to our analysis. Additionally, the post-storm plot also appears hazier. These are artifacts of the storm. The brightness values may be influenced by the storm clouds and the thick snow cover that the storm brought forth. With this in mind, the VIIRS data from February 16 provides the clearest image of the Houston area within the storms' date range. Moving forward, it is important to know that there is noise in the data that we must consider. 
 
 
 
@@ -186,7 +194,7 @@ I plotted the tiles on the same scale to best visualize the difference in nightt
 ```{r}
 # Combine into one object for plotting
 pre_post_storms <- c(pre_storm, post_storm)
-names(pre_post_storms) <- c("Pre-Storm", "Post-Storm")
+names(pre_post_storms) <- c("Pre-Storm (Feb 7)", "Post-Storm Feb 16)")
 
 # Color ramp
 nightlight_colors <- colorRampPalette(c("black", "darkblue", "darkorchid3", "deeppink3", "orange", "gold", "yellow"))
@@ -204,7 +212,7 @@ tm_shape(pre_post_storms) +
   tm_layout(frame.lwd = 0.4)
 ```
 
-On the same scale, there is a clear difference in the night lights. The post-storm map has lower night timeradiance values than that of the pre-storm map. Also, notice that the highways contribute to nighttime radiance as they are easily discerible in the maps. We must consider this when we determine which areas experienced power outages.
+On the same scale, there is a clear difference in the night lights. The post-storm map has lower night time radiance values than that of the pre-storm map. Also, notice that the highways contribute to nighttime radiance as they are easily discernible in the maps. We must consider this when we determine which areas experienced power outages.
 
 # Blackout Mask
 
@@ -242,7 +250,7 @@ After vectorizing, I cropped the blackout polygons to the Houston area and repro
 # Crop the blackout dataset to the houston area
 houston_blackout <- st_crop(vectorized_blackout, houston)
 
-# Reproject to NAD83, units is in meters 
+# Reproject to NAD83, units are in meters 
 houston_blackout <- st_transform(houston_blackout, crs = st_crs(3083))
 ```
 
@@ -270,7 +278,7 @@ Notice that there are many areas that expereinced a drop in night time radiance 
 
 # Highways
 
-## Eclude highways
+## Exclude highways
 
 To avoid counting changes in highway activity as an area that experienced a blackout, I will omit blackout areas within 200 m of a highway from the analysis. I reproject the highways data to the same coordinate reference system as the blackout polygons (EPSG:3083) to measure distances accurately. 
 
@@ -290,7 +298,7 @@ if(st_crs(houston_blackout) == st_crs(highways)){
 }
 ```
 
-I created a buffer 200 m buffer from all the highways in the Houston area. Creating buffers creates overlaps that are not necessarily super helpful. So, I used `st_union()` to dissolve the overlaps in the buffers into one object. Since I want to omit areas that are within 200 m of highways, I use `st_difference()` to clip the portion of the blackout areaas that _do not_ intersect with areas within 200 m of highways. After this, we can determine the number of areas that experienced a blackout.  
+I created a 200 m buffer from all the highways in the Houston area. Creating buffers creates overlaps that are not necessarily super helpful. So, I used `st_union()` to dissolve the overlaps in the buffers into one object. Since I want to omit areas that are within 200 m of highways, I use `st_difference()` to clip the portion of the blackout areas that _do not_ intersect with areas within 200 m of highways. After this, we can determine the number of areas that experienced a blackout.  
 ```{r highways-lights, warning=FALSE, message=FALSE}
 
 # Identify areas within 200 m of all highways
@@ -321,7 +329,7 @@ tm_credits("Source: NASA Earth Explorer", position = tm_pos_out("center", "botto
 tm_layout(frame.lwd = 0.4)
 ```
 
-In this analysis, areas refers to seperate polygons that were detected to have experienced a blackout, accounting for differences in highway activity. Roughly each polygon covers an area of 0.1859 km<sup>2</sup>.
+In this analysis, areas refers to separate polygons that were detected to have experienced a blackout, accounting for differences in highway activity. Roughly, each polygon covers an area of 0.1859 km<sup>2</sup>.
 
 <details>
 <summary>Areas</summary>
@@ -360,12 +368,12 @@ if(st_crs(houston_blackout) == st_crs(homes)){
 }
 ```
 
-Before finding the homes that intersect with the blackout, I first cropped the homes dataset to the blackout data. Then, I proceeded to select homes that overlapped with the blackout. 
+Before finding the homes that intersect with the blackout, I first cropped the homes dataset to the blackout data. Then, I selected homes that overlapped with the blackout. 
 ```{r homes-blackout, warning=FALSE, message=FALSE}
 # Crop homes to remove unnecessary data for faster processing
 houston_homes <- st_crop(homes, houston_blackout)
 
-# Select homes that overlaped with blackout areas (outside the 200 m buffer)
+# Select homes that overlapped with blackout areas (outside the 200 m buffer)
 blackout_homes <- houston_homes |> 
   st_filter(y=blackout_no_highways, .predicate = st_intersects)
 
@@ -399,7 +407,7 @@ cat("Roughly", (round(nrow(blackout_homes) / nrow(houston_homes) * 100, 2)), "%"
 # Results & Discussion 
 
 
-Approximately 1197.89 km<sup>2</sup> experienced a power outage. In that area, there were about 157408 homes impacted. This means that roughly 33.12% of the homes in Houston were left without power during the week of Winter Storm Uri. Though, it is important to note that these numeric values are likely underestimates as I used a steep blackout threshold to avoid mistaking noise as blackouts. 
+Approximately 1197.89 km<sup>2</sup> experienced a power outage. In that area, there were about 157408 homes impacted. This means that roughly 33.12% of the homes in Houston were left without power during the week of Winter Storm Uri. Though, it is important to note that these numeric values are likely underestimates as I used a steep blackout threshold to avoid mistaking noise for blackouts. 
 
 
 # Limitations  
@@ -410,9 +418,9 @@ This analysis used VNP46A1 data which  contains uncorrected TOA radiance, it sti
 
 # Future directions
 
-For more accurate anaysis, future analysis should consider using [VNP46A2](https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A2) data as it could yield less noisy data. However, atmospheric conditions of the magnitude of Winter Storm Uri are likely to be quite challenging to remove and still causing slightly irregular values in the data. 
+For more accurate analysis, future work should consider using [VNP46A2](https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A2) data as it could yield less noisy data. However, atmospheric conditions of the magnitude of Winter Storm Uri are likely to be quite challenging to remove and still causing slightly irregular values in the data. 
 
-Additionally there are socio-economic dimensions that this analysis did not explore. Future analysis could investigate the relationship between income, race, and blackout status. This could reveal if the blackout events disproptionaltey affected low-income housholds, and/or communities of color. Another avenue of analysis could be distance from different types of energy sources. This could highlight disparities in energy equity and transmission bottlenecks.
+Additionally, there are socio-economic dimensions that this analysis did not explore. Future analysis could investigate the relationship between income, race, and blackout status. This could reveal if the blackout events disproportionately affected low-income households, and/or communities of color. Another avenue of analysis could be distance from different types of energy sources. This could highlight disparities in energy equity and other blind spots in energy infrastructure planning.
 
 
 

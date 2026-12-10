@@ -186,7 +186,7 @@ div.csl-indent {
       </div>
                           <div class="quarto-categories">
                 <div class="quarto-category">MEDS</div>
-                <div class="quarto-category">Remote Sensiing</div>
+                <div class="quarto-category">Remote Sensing</div>
                 <div class="quarto-category">Energy</div>
                 <div class="quarto-category">R</div>
               </div>
@@ -231,7 +231,7 @@ div.csl-indent {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#winter-storm-uri" id="toc-winter-storm-uri" class="nav-link active" data-scroll-target="#winter-storm-uri">Winter Storm Uri</a></li>
+  <li><a href="#winter-storm-uri-texas-power-grid" id="toc-winter-storm-uri-texas-power-grid" class="nav-link active" data-scroll-target="#winter-storm-uri-texas-power-grid">Winter Storm Uri &amp; Texas power grid</a></li>
   <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a>
   <ul class="collapse">
   <li><a href="#night-lights" id="toc-night-lights" class="nav-link" data-scroll-target="#night-lights">Night lights</a></li>
@@ -252,7 +252,7 @@ div.csl-indent {
   </ul></li>
   <li><a href="#highways" id="toc-highways" class="nav-link" data-scroll-target="#highways">Highways</a>
   <ul class="collapse">
-  <li><a href="#eclude-highways" id="toc-eclude-highways" class="nav-link" data-scroll-target="#eclude-highways">Eclude highways</a></li>
+  <li><a href="#exclude-highways" id="toc-exclude-highways" class="nav-link" data-scroll-target="#exclude-highways">Exclude highways</a></li>
   </ul></li>
   <li><a href="#homes" id="toc-homes" class="nav-link" data-scroll-target="#homes">Homes</a>
   <ul class="collapse">
@@ -279,17 +279,20 @@ div.csl-indent {
 <figcaption>Power Outages in Houston, Texas</figcaption>
 </figure>
 </div>
-<section id="winter-storm-uri" class="level1">
-<h1>Winter Storm Uri</h1>
-<p>On February of 2021, Winter Storm Uri enveloped and froze the entire state of Texas. Winter Storm Uri, a consequence the adverse combinations of atmopsheric phenomena, was the coldest winter storm for Texas since December 1989<span class="citation" data-cites="noaa2023">(<a href="#ref-noaa2023" role="doc-biblioref">NOAA 2023</a>)</span>. Although not Texas’ most extreme freeze, this harrowing event left Texans in a state of terror and survival. The storm’s freezing temperatures destroyed the powergrid, leaving millions of Texans without power, and leading to 246 hypothermia induced deaths<span class="citation" data-cites="hollis2026">(<a href="#ref-hollis2026" role="doc-biblioref">Hollis 2026</a>)</span>. In the Houston area, residents dealt with frozen and bursted pipes due to sub-zero temperatures and sustained many days without electricity. For more background, check out these <a href="https://www.youtube.com/watch?v=08mwXICY4JM&amp;ab_channel=PracticalEngineering">engineering</a> and <a href="https://www.youtube.com/watch?v=Zcrsgdl_hP0&amp;ab_channel=Vox">political</a> perspectives.</p>
-<p>Primary analysis can be found on my <a href="https://github.com/edengonzalezz/extreme-weather-impact-analysis.git">Github repository</a>. In this, I use VIIRS data to detect differences in night lights before and after the Winter Uri Storm to identify areas that lost electric power.</p>
+<section id="winter-storm-uri-texas-power-grid" class="level1">
+<h1>Winter Storm Uri &amp; Texas power grid</h1>
+<p>In February of 2021, Winter Storm Uri enveloped and froze the entire state of Texas. Winter Storm Uri, a consequence of the adverse combinations of atmospheric phenomena, was the coldest winter storm for Texas since December 1989<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. Although not Texas’ most extreme freeze, this freezing temperature left Texans in a state of terror and survival.</p>
+<p>These frigid temperatures froze Texas’ electric infrastructure. Simultaneously, as Texans struggled to stay warm, they turned to their heaters to escape the cold. The sudden increase of electricity demand far exceeded the Texas power grid’s worsening capacity and left millions of Texans without power<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. These blackout events led to 246 hypothermia induced deaths<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>.</p>
+<p>Many pointed to the failure of renewable energy sources to produce enough electricity<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>, however, the reality is that these deadly circumstances were brought forth by the unique characteristics of Texas’ electric infrastructure. Texas’ power grid is unique as it is the only state in the continental United States that has an independent power grid. This independence has come at a cost of a deregulated energy grid, lacking weather resilience and natural disaster preparedness<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>.</p>
+<p>In the Houston area, residents dealt with frozen and bursted pipes due to sub-zero temperatures and sustained many days without electricity. For more background, check out these <a href="https://www.youtube.com/watch?v=08mwXICY4JM&amp;ab_channel=PracticalEngineering">engineering</a> and <a href="https://www.youtube.com/watch?v=Zcrsgdl_hP0&amp;ab_channel=Vox">political</a> perspectives.</p>
+<p>Primary analysis can be found on my <a href="https://github.com/edengonzalezz/extreme-weather-impact-analysis.git">GitHub repository</a>. In this, I use VIIRS data to detect differences in night lights before and after the Winter Storm Uri to identify areas that lost electric power.</p>
 </section>
 <section id="data" class="level1">
 <h1>Data</h1>
 <section id="night-lights" class="level2">
 <h2 class="anchored" data-anchor-id="night-lights">Night lights</h2>
-<p>Visible Infrared Imaging Radiometer Suite (VIIRS) data was provided through NASA’s Level-1 and Atmospheric Archive &amp; Distribution System Distributed Active Archive Center (<a href="https://ladsweb.modaps.eosdis.nasa.gov/">LAADS DAAC</a>). This sensor is onboard the Suomi satellite and captures images of Earth day and night by using 22 different channels of light, of which are able to detect city lights. Specifically, this analysis uses the <a href="https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A1/">VNP46A1</a> data product which is a daily, top-of-atmosphere (TOA), at-sensor nighttime radiance product from NASA’s Black Marble Nighttime Lights Product Suite.</p>
-<p>A specificity of NASA Earth data products is that they are distributed in 10x10 degree tiles in sinusoidal equal-area projection and such tiles are identified by their horizontal and vertical position in the grid. Due to this, Houston lies on the border of tiles h08v05 and h08v06. Therefore two tiles per date needed to be downloaded, as this analysis is meant for educational purposes. This analysis rests upon the following data files:</p>
+<p>Visible Infrared Imaging Radiometer Suite (VIIRS) data was provided through NASA’s Level-1 and Atmospheric Archive &amp; Distribution System Distributed Active Archive Center (<a href="https://ladsweb.modaps.eosdis.nasa.gov/">LAADS DAAC</a>). This sensor is onboard the Suomi satellite and captures images of Earth day and night by using 22 different light channels, some of which can detect city lights. Specifically, this analysis uses the <a href="https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A1/">VNP46A1</a> data product, which is a daily, top-of-atmosphere (TOA), at-sensor nighttime radiance product from NASA’s Black Marble Nighttime Lights Product Suite.</p>
+<p>A specificity of NASA Earth data products is that they are distributed in 10x10 degree tiles in sinusoidal equal-area projection and such tiles are identified by their horizontal and vertical position in the grid. Due to this, Houston lies on the border of tiles h08v05 and h08v06. Therefore, two tiles per date needed to be downloaded, as this analysis is meant for educational purposes. This analysis rests upon the following data files:</p>
 <ul>
 <li><code>VNP46A1.A2021038.h08v05.001.2021039064328.tif</code>: tile h08v05, collected on 2021-02-07</li>
 <li><code>VNP46A1.A2021038.h08v06.001.2021039064329.tif</code>: tile h08v06, collected on 2021-02-07</li>
@@ -299,16 +302,16 @@ div.csl-indent {
 </section>
 <section id="openstreetmap" class="level2">
 <h2 class="anchored" data-anchor-id="openstreetmap">OpenStreetMap</h2>
-<p>OpenStreetMap (OSM) is a collaborative project which creates publicly available geographic data of the world. Ingesting this data into a database where it can be subsetted and processed is a large undertaking. Fortunately, third party companies redistribute OSM data.</p>
+<p>OpenStreetMap (OSM) is a collaborative project that creates publicly available geographic data of the world. Ingesting this data into a database where it can be subsetted and processed is a large undertaking. Fortunately, third party companies redistribute OSM data.</p>
 <section id="roads" class="level3">
 <h3 class="anchored" data-anchor-id="roads">Roads</h3>
-<p>We used Geofabrik’s download sites to retrieve a shapefile of all highways in Texas and prepared a Geopackage (.gpkg file) containing just the subset of roads that intersect the Houston metropolitan area. Road and building data come from <a href="https://planet.openstreetmap.org/">OpenStreetMap</a> and was retrieved using <a href="https://download.geofabrik.de/">Geofrabrik’s download sites</a>.</p>
-<p>The roads geopackage includes data on roads other than highways. However, we can avoid reading in data we don’t need by taking advantage of <code>st_read</code>’s ability to subset using a SQL query. The subsetted highways data is used to minimize falsely identifying areas with reduced traffic as areas without power.</p>
+<p>We used Geofabrik’s download sites to retrieve a shapefile of all highways in Texas and prepared a GeoPackage (.gpkg file) containing just the subset of roads that intersect the Houston metropolitan area. Road and building data come from <a href="https://planet.openstreetmap.org/">OpenStreetMap</a> and were retrieved using <a href="https://download.geofabrik.de/">Geofabrik’s download sites</a>.</p>
+<p>The roads GeoPackage includes data on roads other than highways. However, we can avoid reading in data we don’t need by taking advantage of <code>st_read</code>’s ability to subset using a SQL query. The subsetted highways data is used to minimize falsely identifying areas with reduced traffic as areas without power.</p>
 </section>
 <section id="buildings" class="level3">
 <h3 class="anchored" data-anchor-id="buildings">Buildings</h3>
-<p>The building data was also obtained from OpenStreetMap ans was also downloaded from Geofabrick and prepared a GeoPackage containing only houses in the Houston metropolitan area. Building data is used to find homes that intersect with areas that are estimated to have experienced power outages greater than 200 nW cm<sup>-2</sup> sr<sup>-1</sup>. The buildings geopackage includes data on many types of buildings. Similar to the roads data, we can avoid reading in data we don’t need by using a SQL query to subset homes from other buildings.</p>
-<p>Data was prepared for by <a href="https://bren.ucsb.edu/people/ruth-oliver">Ruth Oliver</a>.</p>
+<p>The building data was also obtained from OpenStreetMap and downloaded from Geofabrick and prepared a GeoPackage containing only houses in the Houston metropolitan area. Building data is used to find homes that intersect with areas that are estimated to have experienced power outages greater than 200 nW cm<sup>-2</sup> sr<sup>-1</sup>. The buildings GeoPackage includes data on many types of buildings. Similar to the roads data, we can avoid reading in data we don’t need by using a SQL query to subset homes from other buildings.</p>
+<p>Data was prepared by <a href="https://bren.ucsb.edu/people/ruth-oliver">Ruth Oliver</a>.</p>
 </section>
 </section>
 </section>
@@ -332,8 +335,10 @@ Merged VIIRS tiles plot
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Join both tiles along the date for side-by-side plotting</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>pre_post <span class="ot">&lt;-</span> <span class="fu">c</span>(feb7, feb16, <span class="at">along =</span> <span class="st">"date"</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the merged nighlight data side-by-side</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pre_post, <span class="at">main =</span> <span class="st">"VIIRS Night Lights"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Add titles to plots </span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>pre_post <span class="ot">&lt;-</span> <span class="fu">st_set_dimensions</span>(pre_post, <span class="st">"date"</span>, <span class="at">values =</span> (<span class="fu">c</span>(<span class="st">"Pre-Storm (Feb 7)"</span>, <span class="st">"Post-Storm (Feb 16)"</span>)))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot the merged nightlight data side-by-side</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pre_post)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -344,7 +349,7 @@ Merged VIIRS tiles plot
 </div>
 </div>
 </details>
-<p>The tiles are large and cover much more than the Houston area. The bottom right corners of the tiles respresent night light data from the Gulf of Mexico. Thus, I cropped the raw tiles to a Huston area polygon for closer initial inspection of the radiance values.</p>
+<p>The tiles are large and cover much more than the Houston area. The bottom right corners of the tiles represents night light data from the Gulf of Mexico. Thus, I cropped the raw tiles to a Houston area polygon for closer initial inspection of the radiance values.</p>
 <details>
 <summary>
 Cropped VIIRS tiles plot
@@ -355,7 +360,7 @@ Cropped VIIRS tiles plot
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Coordinates for houston area polygon</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (-96.5, 29), (-96.5, 30.5), (-94.5, 30.5), (-94.5, 29) </span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a bounding box from Hustoon area coordinates, make it match the CRS of the rasters</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a bounding box from Houston area coordinates, make it match the CRS of the rasters</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>bbox <span class="ot">&lt;-</span> <span class="fu">st_bbox</span>(<span class="fu">c</span>(<span class="at">xmin =</span> <span class="sc">-</span><span class="fl">96.5</span>, <span class="at">xmax =</span> <span class="sc">-</span><span class="fl">94.5</span>, <span class="at">ymin =</span> <span class="dv">29</span>, <span class="at">ymax =</span> <span class="fl">30.5</span>), <span class="at">crs =</span> <span class="fu">st_crs</span>(feb16))</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Houston area polygon</span></span>
@@ -367,8 +372,9 @@ Cropped VIIRS tiles plot
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine for plotting</span></span>
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>pre_post_houston <span class="ot">&lt;-</span> <span class="fu">c</span>(pre_storm, post_storm, <span class="at">along =</span> <span class="st">"date"</span>)</span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot alongside </span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pre_post_houston, <span class="at">main =</span> <span class="st">"Houston Night Lights"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>pre_post_houston <span class="ot">&lt;-</span> <span class="fu">st_set_dimensions</span>(pre_post_houston, <span class="st">"date"</span>, <span class="at">values =</span> (<span class="fu">c</span>(<span class="st">"Pre-Storm (Feb 7)"</span>, <span class="st">"Post-Storm (Feb 16)"</span>)))</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Plot alongside </span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(pre_post_houston)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
@@ -401,7 +407,7 @@ Cropped VIIRS tiles plot
 </div>
 <p>The summary statistics confirm that the pre-storm data is brighter than the pre-storm.</p>
 </details>
-<p>The post-storm map contains higher nighttime radiance values, which is counter-intuitive to our analysis. Additionally, the post-storm plot also appears hazier. These are artifacts of the storm. The brightness values may be influenced by the storm clouds and the thick snow cover that the storm brought forth. With this in mind, the VIIRS data from Feburary 16 proivides clearest image of the Houston Area within the stroms’ date range. Moving forward, it is important to know that there is noise in the data that we must consider.</p>
+<p>The post-storm map contains higher nighttime radiance values, which is counter-intuitive to our analysis. Additionally, the post-storm plot also appears hazier. These are artifacts of the storm. The brightness values may be influenced by the storm clouds and the thick snow cover that the storm brought forth. With this in mind, the VIIRS data from February 16 provides the clearest image of the Houston area within the storms’ date range. Moving forward, it is important to know that there is noise in the data that we must consider.</p>
 </section>
 <section id="pre-storm-post-storm-night-lights" class="level2">
 <h2 class="anchored" data-anchor-id="pre-storm-post-storm-night-lights">Pre-storm &amp; post-storm night lights</h2>
@@ -411,7 +417,7 @@ Cropped VIIRS tiles plot
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Combine into one object for plotting</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>pre_post_storms <span class="ot">&lt;-</span> <span class="fu">c</span>(pre_storm, post_storm)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(pre_post_storms) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Pre-Storm"</span>, <span class="st">"Post-Storm"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(pre_post_storms) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Pre-Storm (Feb 7)"</span>, <span class="st">"Post-Storm Feb 16)"</span>)</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Color ramp</span></span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>nightlight_colors <span class="ot">&lt;-</span> <span class="fu">colorRampPalette</span>(<span class="fu">c</span>(<span class="st">"black"</span>, <span class="st">"darkblue"</span>, <span class="st">"darkorchid3"</span>, <span class="st">"deeppink3"</span>, <span class="st">"orange"</span>, <span class="st">"gold"</span>, <span class="st">"yellow"</span>))</span>
@@ -436,7 +442,7 @@ Cropped VIIRS tiles plot
 </div>
 </div>
 </div>
-<p>On the same scale, there is a clear difference in the night lights. The post-storm map has lower night timeradiance values than that of the pre-storm map. Also, notice that the highways contribute to nighttime radiance as they are easily discerible in the maps. We must consider this when we determine which areas experienced power outages.</p>
+<p>On the same scale, there is a clear difference in the night lights. The post-storm map has lower night time radiance values than that of the pre-storm map. Also, notice that the highways contribute to nighttime radiance as they are easily discernible in the maps. We must consider this when we determine which areas experienced power outages.</p>
 </section>
 </section>
 <section id="blackout-mask" class="level1">
@@ -475,7 +481,7 @@ Cropped VIIRS tiles plot
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Crop the blackout dataset to the houston area</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>houston_blackout <span class="ot">&lt;-</span> <span class="fu">st_crop</span>(vectorized_blackout, houston)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproject to NAD83, units is in meters </span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproject to NAD83, units are in meters </span></span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>houston_blackout <span class="ot">&lt;-</span> <span class="fu">st_transform</span>(houston_blackout, <span class="at">crs =</span> <span class="fu">st_crs</span>(<span class="dv">3083</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
@@ -512,10 +518,10 @@ Blackout polygons map
 </section>
 <section id="highways" class="level1">
 <h1>Highways</h1>
-<section id="eclude-highways" class="level2">
-<h2 class="anchored" data-anchor-id="eclude-highways">Eclude highways</h2>
+<section id="exclude-highways" class="level2">
+<h2 class="anchored" data-anchor-id="exclude-highways">Exclude highways</h2>
 <p>To avoid counting changes in highway activity as an area that experienced a blackout, I will omit blackout areas within 200 m of a highway from the analysis. I reproject the highways data to the same coordinate reference system as the blackout polygons (EPSG:3083) to measure distances accurately.</p>
-<p>I created a buffer 200 m buffer from all the highways in the Houston area. Creating buffers creates overlaps that are not necessarily super helpful. So, I used <code>st_union()</code> to dissolve the overlaps in the buffers into one object. Since I want to omit areas that are within 200 m of highways, I use <code>st_difference()</code> to clip the portion of the blackout areaas that <em>do not</em> intersect with areas within 200 m of highways. After this, we can determine the number of areas that experienced a blackout.</p>
+<p>I created a 200 m buffer from all the highways in the Houston area. Creating buffers creates overlaps that are not necessarily super helpful. So, I used <code>st_union()</code> to dissolve the overlaps in the buffers into one object. Since I want to omit areas that are within 200 m of highways, I use <code>st_difference()</code> to clip the portion of the blackout areas that <em>do not</em> intersect with areas within 200 m of highways. After this, we can determine the number of areas that experienced a blackout.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
@@ -558,7 +564,7 @@ Blackout polygons map
 </div>
 </div>
 </div>
-<p>In this analysis, areas refers to seperate polygons that were detected to have experienced a blackout, accounting for differences in highway activity. Roughly each polygon covers an area of 0.1859 km<sup>2</sup>.</p>
+<p>In this analysis, areas refers to separate polygons that were detected to have experienced a blackout, accounting for differences in highway activity. Roughly, each polygon covers an area of 0.1859 km<sup>2</sup>.</p>
 <details>
 <summary>
 Areas
@@ -594,14 +600,14 @@ Areas
 <section id="homes-that-experienced-power-outages" class="level3">
 <h3 class="anchored" data-anchor-id="homes-that-experienced-power-outages">Homes that experienced power outages</h3>
 <p>I combined the subsetted OpenStreetMap <code>homes</code> dataset with the blackout areas that were not influenced by differences in traffic. I reprojected their coordinate reference systems to ensure I am working in the same coordinate systems.</p>
-<p>Before finding the homes that intersect with the blackout, I first cropped the homes dataset to the blackout data. Then, I proceeded to select homes that overlapped with the blackout.</p>
+<p>Before finding the homes that intersect with the blackout, I first cropped the homes dataset to the blackout data. Then, I selected homes that overlapped with the blackout.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Crop homes to remove unnecessary data for faster processing</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>houston_homes <span class="ot">&lt;-</span> <span class="fu">st_crop</span>(homes, houston_blackout)</span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Select homes that overlaped with blackout areas (outside the 200 m buffer)</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Select homes that overlapped with blackout areas (outside the 200 m buffer)</span></span>
 <span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>blackout_homes <span class="ot">&lt;-</span> houston_homes <span class="sc">|&gt;</span> </span>
 <span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">st_filter</span>(<span class="at">y=</span>blackout_no_highways, <span class="at">.predicate =</span> st_intersects)</span>
 <span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a></span>
@@ -652,7 +658,7 @@ Areas
 </section>
 <section id="results-discussion" class="level1">
 <h1>Results &amp; Discussion</h1>
-<p>Approximately 1197.89 km<sup>2</sup> experienced a power outage. In that area, there were about 157408 homes impacted. This means that roughly 33.12% of the homes in Houston were left without power during the week of Winter Storm Uri. Though, it is important to note that these numeric values are likely underestimates as I used a steep blackout threshold to avoid mistaking noise as blackouts.</p>
+<p>Approximately 1197.89 km<sup>2</sup> experienced a power outage. In that area, there were about 157408 homes impacted. This means that roughly 33.12% of the homes in Houston were left without power during the week of Winter Storm Uri. Though, it is important to note that these numeric values are likely underestimates as I used a steep blackout threshold to avoid mistaking noise for blackouts.</p>
 </section>
 <section id="limitations" class="level1">
 <h1>Limitations</h1>
@@ -660,8 +666,8 @@ Areas
 </section>
 <section id="future-directions" class="level1">
 <h1>Future directions</h1>
-<p>For more accurate anaysis, future analysis should consider using <a href="https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A2">VNP46A2</a> data as it could yield less noisy data. However, atmospheric conditions of the magnitude of Winter Storm Uri are likely to be quite challenging to remove and still causing slightly irregular values in the data.</p>
-<p>Additionally there are socio-economic dimensions that this analysis did not explore. Future analysis could investigate the relationship between income, race, and blackout status. This could reveal if the blackout events disproptionaltey affected low-income housholds, and/or communities of color. Another avenue of analysis could be distance from different types of energy sources. This could highlight disparities in energy equity and transmission bottlenecks.</p>
+<p>For more accurate analysis, future work should consider using <a href="https://ladsweb.modaps.eosdis.nasa.gov/missions-and-measurements/products/VNP46A2">VNP46A2</a> data as it could yield less noisy data. However, atmospheric conditions of the magnitude of Winter Storm Uri are likely to be quite challenging to remove and still causing slightly irregular values in the data.</p>
+<p>Additionally, there are socio-economic dimensions that this analysis did not explore. Future analysis could investigate the relationship between income, race, and blackout status. This could reveal if the blackout events disproportionately affected low-income households, and/or communities of color. Another avenue of analysis could be distance from different types of energy sources. This could highlight disparities in energy equity and other blind spots in energy infrastructure planning.</p>
 </section>
 <section id="references" class="level1">
 <h1>References</h1>
@@ -677,14 +683,33 @@ Areas
 
 </section>
 
+
 <div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">Footnotes</h2><div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-adams-heard2021" class="csl-entry" role="listitem">
+Adams-Heard, Rachel. 2021. <span>“Here’s What’s Really Causing Texas’ Widespread and Deadly Blackouts.”</span> February 17. <a href="https://time.com/5940220/texas-blackouts-explained/">https://time.com/5940220/texas-blackouts-explained/</a>.
+</div>
 <div id="ref-hollis2026" class="csl-entry" role="listitem">
 Hollis, Matt. 2026. <span>“Winter Storm Uri: Five Years Later.”</span> March 17. <a href="https://baytownsun.com/local/winter-storm-uri-five-years-later/article_8736096b-d92e-4fdf-80dc-9f535b0359b2.html">https://baytownsun.com/local/winter-storm-uri-five-years-later/article_8736096b-d92e-4fdf-80dc-9f535b0359b2.html</a>.
+</div>
+<div id="ref-idriss2021" class="csl-entry" role="listitem">
+Idriss, Baindu. 2021. <span>“The Real Cause Behind the Texas Blackouts.”</span> April 9. <a href="https://ncel.net/articles/the-real-cause-behind-the-texas-blackouts/">https://ncel.net/articles/the-real-cause-behind-the-texas-blackouts/</a>.
+</div>
+<div id="ref-nelson2026" class="csl-entry" role="listitem">
+Nelson, Jennifer. 2026. <span>“Understanding Texas’s Power Grid: Causes of 2021 Blackouts.”</span> March 2. <a href="https://www.investopedia.com/texas-power-grid-5207850">https://www.investopedia.com/texas-power-grid-5207850</a>.
 </div>
 <div id="ref-noaa2023" class="csl-entry" role="listitem">
 NOAA. 2023. <span>“The Great Texas Freeze: February 11-20, 2021.”</span> February 24. <a href="https://www.ncei.noaa.gov/news/great-texas-freeze-february-2021">https://www.ncei.noaa.gov/news/great-texas-freeze-february-2021</a>.
 </div>
-</div></section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{gonzalez2026,
+</div></section><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p><span class="citation" data-cites="noaa2023">NOAA (<a href="#ref-noaa2023" role="doc-biblioref">2023</a>)</span><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><span class="citation" data-cites="adams-heard2021">Adams-Heard (<a href="#ref-adams-heard2021" role="doc-biblioref">2021</a>)</span><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><span class="citation" data-cites="hollis2026">Hollis (<a href="#ref-hollis2026" role="doc-biblioref">2026</a>)</span><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p><span class="citation" data-cites="nelson2026">Nelson (<a href="#ref-nelson2026" role="doc-biblioref">2026</a>)</span><a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p><span class="citation" data-cites="idriss2021">Idriss (<a href="#ref-idriss2021" role="doc-biblioref">2021</a>)</span><a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section><section class="quarto-appendix-contents" id="quarto-citation"><h2 class="anchored quarto-appendix-heading">Citation</h2><div><div class="quarto-appendix-secondary-label">BibTeX citation:</div><pre class="sourceCode code-with-copy quarto-appendix-bibtex"><code class="sourceCode bibtex">@online{gonzalez2026,
   author = {Gonzalez, Eden},
   title = {Extreme {Weather} {Impact} {Analysis}},
   date = {2026-12-02},
