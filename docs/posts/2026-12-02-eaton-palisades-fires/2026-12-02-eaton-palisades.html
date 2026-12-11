@@ -171,6 +171,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
                           <div class="quarto-categories">
                 <div class="quarto-category">MEDS</div>
                 <div class="quarto-category">Fires</div>
+                <div class="quarto-category">Remote Sensing</div>
                 <div class="quarto-category">Python</div>
               </div>
                   </div>
@@ -1302,10 +1303,7 @@ Frozen({'red': dtype('float32'), 'green': dtype('float32'), 'blue': dtype('float
 </section>
 <section id="true-color-image" class="level2">
 <h2 class="anchored" data-anchor-id="true-color-image">True color image</h2>
-<details>
-<summary>
-First attempt at true color imagery
-</summary>
+<p>A true color image combines the red, blue, and green bands to show the landscape as our eyes would see it. Let’s give it a try.</p>
 <div id="dada897c" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># First attempt at plotting true color image</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -1337,7 +1335,6 @@ First attempt at true color imagery
 </div>
 </div>
 </div>
-</details>
 <p>Plotting it such as how we did above gives a warning. This is because of the data types. The <code>landsat</code> bands are of data type <code>float64</code> which means that the values must be between 0.0 and 1.0. Matplotlib attempts to plot these values. However, since it does not match the expected inputs, the map is plotted incorrectly.</p>
 <p>We can try the <code>robust</code> parameter but there are still errors. See below!</p>
 <details>
